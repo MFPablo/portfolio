@@ -73,7 +73,7 @@ export function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className={`font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black shimmer-text leading-tight tracking-tight ${theme === 'glitch-terminal' ? 'glitch-text' : ''}`}>
+          <h1 className={`font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black shimmer-text leading-tight tracking-tighter ${theme === 'glitch-terminal' ? 'glitch-text' : ''}`}>
             {t("name")}
           </h1>
           <div className="mt-4 sm:mt-6 text-lg sm:text-xl md:text-2xl">

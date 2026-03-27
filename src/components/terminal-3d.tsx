@@ -10,6 +10,12 @@ import { ThemeRebootOverlay } from "./theme-reboot-overlay";
 
 type Phase = "boot" | "ready" | "reboot";
 
+const THEME_COLORS: Record<Theme, { primary: string; accent: string; screenColor: string; screenEmissive: string }> = {
+  "cyber-noir": { primary: "#00e5ff", accent: "#a855f7", screenColor: "#0a0a1a", screenEmissive: "#001a22" },
+  "glitch-terminal": { primary: "#00ff41", accent: "#ff00ff", screenColor: "#0a0a0a", screenEmissive: "#001a00" },
+  "brutalist-tech": { primary: "#00ffff", accent: "#ff0000", screenColor: "#000000", screenEmissive: "#001a1a" },
+};
+
 /** Blinking block cursor rendered in 3D */
 function BlinkingCursor({
   x,
@@ -49,7 +55,7 @@ function TerminalScreen({
   cursorLineIndex: number;
   cursorCharOffset: number;
 }) {
-  const primary = theme === "glitch-terminal" ? "#00ff41" : "#00e5ff";
+  const { primary } = THEME_COLORS[theme];
 
   return (
     <group>
@@ -114,13 +120,13 @@ function Monitor({
       (targetRotX - groupRef.current.rotation.x) * 0.05;
   });
 
-  const primary = theme === "glitch-terminal" ? "#00ff41" : "#00e5ff";
+  const { primary } = THEME_COLORS[theme];
 
   const screenMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: theme === "glitch-terminal" ? "#0a0a0a" : "#0a0a1a",
-        emissive: theme === "glitch-terminal" ? "#001a00" : "#001a22",
+        color: THEME_COLORS[theme].screenColor,
+        emissive: THEME_COLORS[theme].screenEmissive,
         emissiveIntensity: 0.5,
       }),
     [theme]
@@ -236,8 +242,9 @@ export function Terminal3D() {
     if (phase !== "ready") return;
     setPhase("reboot");
 
-    const targetTheme: Theme =
-      theme === "cyber-noir" ? "glitch-terminal" : "cyber-noir";
+    const themeOrder: Theme[] = ["cyber-noir", "glitch-terminal", "brutalist-tech"];
+    const currentIndex = themeOrder.indexOf(theme);
+    const targetTheme = themeOrder[(currentIndex + 1) % themeOrder.length];
 
     const sequence = [
       { text: "$ switch-theme", delay: 0 },
@@ -297,8 +304,8 @@ export function Terminal3D() {
     }
   }, [phase, executeSwitch]);
 
-  const primary = theme === "glitch-terminal" ? "#00ff41" : "#00e5ff";
-  const accent = theme === "glitch-terminal" ? "#ff00ff" : "#a855f7";
+  const { primary } = THEME_COLORS[theme];
+  const { accent } = THEME_COLORS[theme];
 
   // Cursor position: end of the prompt line "$ switch-theme"
   const showCursor = phase === "ready";

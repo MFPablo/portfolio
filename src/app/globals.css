@@ -51,6 +51,15 @@ html[data-theme="glitch-terminal"] {
   --theme-text-muted: rgba(0, 255, 65, 0.5);
 }
 
+html[data-theme="brutalist-tech"] {
+  --theme-bg: #000000;
+  --theme-bg-deep: #000000;
+  --theme-primary: #00ffff;
+  --theme-accent: #ff0000;
+  --theme-text: #ffffff;
+  --theme-text-muted: rgba(255, 255, 255, 0.5);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -163,4 +172,52 @@ body::before {
 .reboot-static {
   background: url("/noise.svg") repeat;
   animation: reboot-static 0.1s steps(5) infinite;
+}
+
+/* Brutalist Tech theme overrides */
+[data-theme="brutalist-tech"] body {
+  background: #000000;
+}
+
+[data-theme="brutalist-tech"] body::before {
+  opacity: 0;
+}
+
+[data-theme="brutalist-tech"] * {
+  border-radius: 0 !important;
+}
+
+[data-theme="brutalist-tech"] .glow-border {
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: none;
+}
+
+[data-theme="brutalist-tech"] .glow-border:hover {
+  border-color: #00ffff;
+  box-shadow: none;
+}
+
+[data-theme="brutalist-tech"] .shimmer-text {
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  -webkit-text-fill-color: #ffffff;
+  animation: none;
+}
+
+[data-theme="brutalist-tech"] .glow-text {
+  text-shadow: none;
+}
+
+[data-theme="brutalist-tech"] h1,
+[data-theme="brutalist-tech"] h2,
+[data-theme="brutalist-tech"] h3 {
+  font-family: var(--font-anton), sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+[data-theme="brutalist-tech"] ::selection {
+  background: #00ffff;
+  color: #000000;
 }

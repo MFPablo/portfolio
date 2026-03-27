@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Theme = "cyber-noir" | "glitch-terminal";
+export type Theme = "cyber-noir" | "glitch-terminal" | "brutalist-tech";
 
 interface ThemeContextValue {
   theme: Theme;
@@ -17,7 +17,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = localStorage.getItem("portfolio-theme") as Theme | null;
-    if (stored === "cyber-noir" || stored === "glitch-terminal") {
+    if (stored === "cyber-noir" || stored === "glitch-terminal" || stored === "brutalist-tech") {
       setThemeState(stored);
     }
     setMounted(true);
