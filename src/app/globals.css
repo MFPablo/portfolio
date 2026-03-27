@@ -149,3 +149,18 @@ body::before {
   pointer-events: none;
   z-index: 2;
 }
+
+/* Reboot static effect */
+@keyframes reboot-static {
+  0% { background-position: 0 0; }
+  20% { background-position: -50px 30px; }
+  40% { background-position: 70px -20px; }
+  60% { background-position: -30px 60px; }
+  80% { background-position: 40px -40px; }
+  100% { background-position: 0 0; }
+}
+
+.reboot-static {
+  background: url("/noise.svg") repeat;
+  animation: reboot-static 0.1s steps(5) infinite;
+}
