@@ -2,9 +2,9 @@
 
 import { createContext, useContext, useEffect, useRef, useState, useCallback, type ReactNode } from "react";
 
-export type Theme = "cyber-noir" | "glitch-terminal" | "brutalist-tech";
+export type Theme = "cyber-noir" | "glitch-terminal" | "brutalist-tech" | "retro-citypop";
 
-const THEME_ORDER: Theme[] = ["cyber-noir", "glitch-terminal", "brutalist-tech"];
+const THEME_ORDER: Theme[] = ["cyber-noir", "glitch-terminal", "brutalist-tech", "retro-citypop"];
 
 interface ThemeContextValue {
   theme: Theme;

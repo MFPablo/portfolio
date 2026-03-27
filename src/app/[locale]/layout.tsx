@@ -1,4 +1,4 @@
-import { Syne, Space_Grotesk, JetBrains_Mono, Inter, Anton } from "next/font/google";
+import { Syne, Space_Grotesk, JetBrains_Mono, Inter, Anton, Pacifico } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -38,6 +38,13 @@ const anton = Anton({
   display: "swap",
 });
 
+const pacifico = Pacifico({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-pacifico",
+  display: "swap",
+});
+
 export default async function LocaleLayout({
   children,
   params,
@@ -54,7 +61,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${syne.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${inter.variable} ${anton.variable}`}>
+    <html lang={locale} className={`${syne.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${inter.variable} ${anton.variable} ${pacifico.variable}`}>
       <body className="font-body antialiased">
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
