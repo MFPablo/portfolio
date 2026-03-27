@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useCallback, type ReactNode } from "react";
 
 export type Theme = "cyber-noir" | "glitch-terminal" | "brutalist-tech";
 
@@ -20,7 +20,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("cyber-noir");
   const [mounted, setMounted] = useState(false);
   const [isRebooting, setIsRebooting] = useState(false);
-  const [pendingTheme, setPendingTheme] = useState<Theme | null>(null);
+  const rebootTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const stored = localStorage.getItem("portfolio-theme") as Theme | null;
@@ -41,10 +41,21 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setThemeState(newTheme);
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (rebootTimerRef.current !== null) {
+        clearTimeout(rebootTimerRef.current);
+      }
+    };
+  }, []);
+
   const triggerReboot = useCallback((targetTheme: Theme) => {
-    setPendingTheme(targetTheme);
+    if (rebootTimerRef.current !== null) {
+      clearTimeout(rebootTimerRef.current);
+    }
     // Small delay so the terminal can show its sequence before the overlay
-    setTimeout(() => {
+    rebootTimerRef.current = setTimeout(() => {
+      rebootTimerRef.current = null;
       setIsRebooting(true);
       setThemeState(targetTheme);
     }, 1200);
@@ -52,7 +63,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const onRebootComplete = useCallback(() => {
     setIsRebooting(false);
-    setPendingTheme(null);
   }, []);
 
   return (
