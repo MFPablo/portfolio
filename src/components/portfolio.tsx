@@ -1,100 +1,125 @@
 "use client";
 
-import { useRef, useMemo, Suspense } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
-import { Canvas, useFrame, useLoader } from "@react-three/fiber";
-import { Text, RoundedBox, Float } from "@react-three/drei";
-import * as THREE from "three";
+import Image from "next/image";
 import { PROJECTS } from "@/lib/constants";
 
-function ProjectCard({
+function TypewriterURL({ url, isHovered }: { url: string; isHovered: boolean }) {
+  const displayUrl = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const [charCount, setCharCount] = useState(0);
+
+  if (isHovered && charCount < displayUrl.length) {
+    setTimeout(() => setCharCount((c) => c + 1), 25);
+  } else if (!isHovered && charCount > 0) {
+    setCharCount(0);
+  }
+
+  return (
+    <span className="font-mono text-xs text-cyber-cyan/70">
+      {isHovered ? (
+        <>
+          {displayUrl.substring(0, charCount)}
+          <span className="animate-pulse">|</span>
+        </>
+      ) : (
+        <span className="text-cyber-text-muted/40">~/projects</span>
+      )}
+    </span>
+  );
+}
+
+function TerminalCard({
   name,
   url,
   image,
   index,
-  total,
 }: {
   name: string;
   url: string;
   image: string;
   index: number;
-  total: number;
 }) {
-  const groupRef = useRef<THREE.Group>(null);
-  const texture = useLoader(THREE.TextureLoader, image);
-  const angle = (index / total) * Math.PI * 2;
-  const radius = 3;
-
-  useFrame(({ clock }) => {
-    if (!groupRef.current) return;
-    const t = clock.getElapsedTime() * 0.15;
-    const currentAngle = angle + t;
-    groupRef.current.position.x = Math.cos(currentAngle) * radius;
-    groupRef.current.position.z = Math.sin(currentAngle) * radius;
-    groupRef.current.position.y = Math.sin(currentAngle * 2) * 0.3;
-    groupRef.current.lookAt(0, 0, 0);
-    groupRef.current.rotateY(Math.PI);
-  });
-
-  const handleClick = () => {
-    window.open(url, "_blank");
-  };
-
-  const material = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: "#1a1a2e",
-        metalness: 0.5,
-        roughness: 0.3,
-      }),
-    []
-  );
+  const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <Float speed={1} rotationIntensity={0.05} floatIntensity={0.1}>
-      <group ref={groupRef} onClick={handleClick}>
-        <RoundedBox args={[2, 1.3, 0.08]} radius={0.05} smoothness={4}>
-          <primitive object={material} attach="material" />
-        </RoundedBox>
+    <motion.a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group block cursor-none"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1, duration: 0.5 }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <motion.div
+        className="rounded-lg overflow-hidden border border-white/10 bg-cyber-bg-deep/80 backdrop-blur-sm transition-all duration-500"
+        whileHover={{
+          y: -8,
+          boxShadow:
+            "0 0 20px rgba(0, 229, 255, 0.2), 0 0 40px rgba(0, 229, 255, 0.1), 0 20px 40px rgba(0, 0, 0, 0.5)",
+          borderColor: "rgba(0, 229, 255, 0.4)",
+        }}
+      >
+        {/* Terminal title bar */}
+        <div className="flex items-center gap-2 px-4 py-2.5 bg-white/[0.03] border-b border-white/5">
+          {/* Traffic light dots */}
+          <div className="flex gap-1.5">
+            <div className="w-3 h-3 rounded-full bg-[#ff5f57] opacity-80 group-hover:opacity-100 transition-opacity" />
+            <div className="w-3 h-3 rounded-full bg-[#febc2e] opacity-80 group-hover:opacity-100 transition-opacity" />
+            <div className="w-3 h-3 rounded-full bg-[#28c840] opacity-80 group-hover:opacity-100 transition-opacity" />
+          </div>
 
-        {/* Screen with screenshot texture */}
-        <mesh position={[0, 0.1, 0.045]}>
-          <planeGeometry args={[1.7, 0.9]} />
-          <meshBasicMaterial map={texture} />
-        </mesh>
+          {/* URL bar */}
+          <div className="flex-1 ml-3 px-3 py-1 rounded bg-white/[0.03] border border-white/5">
+            <TypewriterURL url={url} isHovered={isHovered} />
+          </div>
+        </div>
 
-        <Text
-          position={[0, -0.45, 0.05]}
-          fontSize={0.1}
-          color="#00e5ff"
-          anchorY="middle"
-          font="/fonts/JetBrainsMono-Regular.ttf"
-        >
-          {name}
-        </Text>
-      </group>
-    </Float>
-  );
-}
+        {/* Screenshot area */}
+        <div className="relative overflow-hidden">
+          <div className="relative aspect-video">
+            <Image
+              src={image}
+              alt={name}
+              fill
+              className="object-cover object-top transition-all duration-700 group-hover:scale-105"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+            {/* Overlay that fades on hover */}
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-t from-cyber-bg-deep via-cyber-bg-deep/60 to-transparent"
+              animate={{ opacity: isHovered ? 0.3 : 0.6 }}
+              transition={{ duration: 0.5 }}
+            />
+          </div>
 
-function Scene() {
-  return (
-    <>
-      <ambientLight intensity={0.2} />
-      <pointLight position={[0, 3, 0]} intensity={0.6} color="#00e5ff" />
-      <pointLight position={[0, -3, 0]} intensity={0.3} color="#a855f7" />
-      {PROJECTS.map((project, i) => (
-        <ProjectCard
-          key={project.name}
-          name={project.name}
-          url={project.url}
-          image={project.image}
-          index={i}
-          total={PROJECTS.length}
+          {/* Project name overlay at bottom */}
+          <div className="absolute bottom-0 left-0 right-0 p-4">
+            <h3 className="font-display text-lg font-semibold text-cyber-text group-hover:text-cyber-cyan transition-colors duration-300">
+              {name}
+            </h3>
+          </div>
+        </div>
+
+        {/* Bottom bar — scan line effect */}
+        <motion.div
+          className="h-[1px] bg-gradient-to-r from-transparent via-cyber-cyan to-transparent"
+          animate={{
+            opacity: isHovered ? [0.3, 1, 0.3] : 0,
+          }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
         />
-      ))}
-    </>
+      </motion.div>
+    </motion.a>
   );
 }
 
@@ -113,30 +138,15 @@ export function Portfolio() {
           {t("title")}
         </motion.h2>
 
-        <div className="hidden md:block h-[500px] md:h-[600px] cursor-none">
-          <Canvas camera={{ position: [0, 1.5, 6], fov: 50 }}>
-            <Suspense fallback={null}>
-              <Scene />
-            </Suspense>
-          </Canvas>
-        </div>
-
-        {/* Mobile fallback */}
-        <div className="md:hidden mt-8 flex flex-col gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {PROJECTS.map((project, i) => (
-            <motion.a
+            <TerminalCard
               key={project.name}
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glow-border rounded-lg p-4 bg-white/[0.02] font-mono text-sm text-cyber-cyan cursor-none"
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-            >
-              {project.name}
-            </motion.a>
+              name={project.name}
+              url={project.url}
+              image={project.image}
+              index={i}
+            />
           ))}
         </div>
       </div>
