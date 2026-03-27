@@ -60,13 +60,13 @@ export function Services() {
               transition={{ delay: i * 0.1 }}
               style={{ animation: `float 6s ease-in-out ${i * 0.5}s infinite` }}
             >
-              <div className="text-cyber-cyan mb-4">
+              <div className="mb-4" style={{ color: 'var(--theme-primary)' }}>
                 {icons[service.icon]}
               </div>
-              <h3 className="font-display text-xl font-semibold mb-3 text-cyber-text">
+              <h3 className="font-display text-xl font-semibold mb-3" style={{ color: 'var(--theme-text)' }}>
                 {t(`${service.key}.title`)}
               </h3>
-              <p className="text-cyber-text-muted text-sm leading-relaxed">
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--theme-text-muted)' }}>
                 {t(`${service.key}.description`)}
               </p>
             </motion.div>

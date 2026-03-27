@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { PROJECTS } from "@/lib/constants";
+import { useTheme } from "@/context/theme-context";
 
 function TypewriterURL({ url, isHovered }: { url: string; isHovered: boolean }) {
   const displayUrl = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -17,14 +18,14 @@ function TypewriterURL({ url, isHovered }: { url: string; isHovered: boolean }) 
   }
 
   return (
-    <span className="font-mono text-xs text-cyber-cyan/70">
+    <span className="font-mono text-xs" style={{ color: 'var(--theme-primary)', opacity: 0.7 }}>
       {isHovered ? (
         <>
           {displayUrl.substring(0, charCount)}
           <span className="animate-pulse">|</span>
         </>
       ) : (
-        <span className="text-cyber-text-muted/40">~/projects</span>
+        <span style={{ color: 'var(--theme-text-muted)', opacity: 0.4 }}>~/projects</span>
       )}
     </span>
   );
@@ -42,6 +43,10 @@ function TerminalCard({
   index: number;
 }) {
   const [isHovered, setIsHovered] = useState(false);
+  const { theme } = useTheme();
+
+  const primary = theme === "glitch-terminal" ? "#00ff41" : "#00e5ff";
+  const bgDeep = theme === "glitch-terminal" ? "#0a0a0a" : "#0a0a1a";
 
   return (
     <motion.a
@@ -57,12 +62,12 @@ function TerminalCard({
       onMouseLeave={() => setIsHovered(false)}
     >
       <motion.div
-        className="rounded-lg overflow-hidden border border-white/10 bg-cyber-bg-deep/80 backdrop-blur-sm transition-all duration-500"
+        className="rounded-lg overflow-hidden border border-white/10 backdrop-blur-sm transition-all duration-500"
+        style={{ backgroundColor: `color-mix(in srgb, ${bgDeep} 80%, transparent)` }}
         whileHover={{
           y: -8,
-          boxShadow:
-            "0 0 20px rgba(0, 229, 255, 0.2), 0 0 40px rgba(0, 229, 255, 0.1), 0 20px 40px rgba(0, 0, 0, 0.5)",
-          borderColor: "rgba(0, 229, 255, 0.4)",
+          boxShadow: `0 0 20px ${primary}33, 0 0 40px ${primary}1a, 0 20px 40px rgba(0, 0, 0, 0.5)`,
+          borderColor: `${primary}66`,
         }}
       >
         {/* Terminal title bar */}
@@ -92,7 +97,10 @@ function TerminalCard({
             />
             {/* Overlay that fades on hover */}
             <motion.div
-              className="absolute inset-0 bg-gradient-to-t from-cyber-bg-deep via-cyber-bg-deep/60 to-transparent"
+              className="absolute inset-0"
+              style={{
+                background: `linear-gradient(to top, ${bgDeep}, color-mix(in srgb, ${bgDeep} 60%, transparent), transparent)`,
+              }}
               animate={{ opacity: isHovered ? 0.3 : 0.6 }}
               transition={{ duration: 0.5 }}
             />
@@ -100,7 +108,10 @@ function TerminalCard({
 
           {/* Project name overlay at bottom */}
           <div className="absolute bottom-0 left-0 right-0 p-4">
-            <h3 className="font-display text-lg font-semibold text-cyber-text group-hover:text-cyber-cyan transition-colors duration-300">
+            <h3
+              className="font-display text-lg font-semibold transition-colors duration-300"
+              style={{ color: isHovered ? 'var(--theme-primary)' : 'var(--theme-text)' }}
+            >
               {name}
             </h3>
           </div>
@@ -108,7 +119,10 @@ function TerminalCard({
 
         {/* Bottom bar — scan line effect */}
         <motion.div
-          className="h-[1px] bg-gradient-to-r from-transparent via-cyber-cyan to-transparent"
+          className="h-[1px]"
+          style={{
+            background: `linear-gradient(to right, transparent, ${primary}, transparent)`,
+          }}
           animate={{
             opacity: isHovered ? [0.3, 1, 0.3] : 0,
           }}

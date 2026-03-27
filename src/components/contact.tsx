@@ -54,7 +54,8 @@ export function Contact() {
         </motion.h2>
 
         <motion.p
-          className="text-cyber-text-muted text-base sm:text-lg mb-10 sm:mb-16 font-mono"
+          className="text-base sm:text-lg mb-10 sm:mb-16 font-mono"
+          style={{ color: 'var(--theme-text-muted)' }}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -70,7 +71,10 @@ export function Contact() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 glow-border rounded-lg bg-white/[0.02] text-cyber-cyan font-mono text-xs sm:text-sm hover:bg-cyber-cyan/10 transition-colors cursor-none w-full sm:w-auto justify-center sm:justify-start"
+              className="flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 glow-border rounded-lg bg-white/[0.02] font-mono text-xs sm:text-sm transition-colors cursor-none w-full sm:w-auto justify-center sm:justify-start"
+              style={{ color: 'var(--theme-primary)' }}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--theme-primary) 10%, transparent)'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.02)'}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

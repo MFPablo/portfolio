@@ -34,14 +34,18 @@ export function Navbar() {
           animate={{ y: 0 }}
           exit={{ y: -100 }}
           transition={{ duration: 0.3 }}
-          className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 backdrop-blur-md bg-cyber-bg/60 border-b border-white/5"
+          className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 backdrop-blur-md border-b border-white/5"
+          style={{ backgroundColor: 'color-mix(in srgb, var(--theme-bg) 60%, transparent)' }}
         >
           <div className="flex gap-3 sm:gap-6 overflow-x-auto scrollbar-hide">
             {sections.map((section, i) => (
               <button
                 key={section}
                 onClick={() => scrollTo(sectionIds[i])}
-                className="font-mono text-xs sm:text-sm text-cyber-text-muted hover:text-cyber-cyan transition-colors cursor-none whitespace-nowrap"
+                className="font-mono text-xs sm:text-sm transition-colors cursor-none whitespace-nowrap hover:opacity-100"
+                style={{ color: 'var(--theme-text-muted)' }}
+                onMouseEnter={(e) => e.currentTarget.style.color = 'var(--theme-primary)'}
+                onMouseLeave={(e) => e.currentTarget.style.color = 'var(--theme-text-muted)'}
               >
                 {t(section)}
               </button>
@@ -50,7 +54,8 @@ export function Navbar() {
 
           <button
             onClick={handleLanguageToggle}
-            className="font-mono text-xs sm:text-sm px-2 sm:px-3 py-1 glow-border rounded text-cyber-cyan cursor-none ml-2 shrink-0"
+            className="font-mono text-xs sm:text-sm px-2 sm:px-3 py-1 glow-border rounded cursor-none ml-2 shrink-0"
+            style={{ color: 'var(--theme-primary)' }}
           >
             {otherLocale.toUpperCase()}
           </button>

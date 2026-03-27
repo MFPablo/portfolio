@@ -4,13 +4,14 @@ import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { ScrollIndicator } from "./scroll-indicator";
+import { useTheme } from "@/context/theme-context";
 import dynamic from "next/dynamic";
 
 const Terminal3D = dynamic(() => import("./terminal-3d").then((m) => m.Terminal3D), {
   ssr: false,
   loading: () => (
     <div className="w-full h-[250px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
-      <div className="font-mono text-cyber-cyan/50 animate-pulse">
+      <div className="font-mono animate-pulse" style={{ color: 'var(--theme-primary)', opacity: 0.5 }}>
         Loading terminal...
       </div>
     </div>
@@ -49,7 +50,7 @@ function Typewriter({ texts }: { texts: string[] }) {
   }, [displayText, isDeleting, currentTextIndex, texts]);
 
   return (
-    <span className="font-mono text-cyber-cyan">
+    <span className="font-mono" style={{ color: 'var(--theme-primary)' }}>
       {displayText}
       <span className="animate-pulse">_</span>
     </span>
@@ -59,6 +60,7 @@ function Typewriter({ texts }: { texts: string[] }) {
 export function Hero() {
   const t = useTranslations("hero");
   const roles = t.raw("roles") as string[];
+  const { theme } = useTheme();
 
   return (
     <section
@@ -71,7 +73,7 @@ export function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black shimmer-text leading-tight tracking-tight">
+          <h1 className={`font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black shimmer-text leading-tight tracking-tight ${theme === 'glitch-terminal' ? 'glitch-text' : ''}`}>
             {t("name")}
           </h1>
           <div className="mt-4 sm:mt-6 text-lg sm:text-xl md:text-2xl">

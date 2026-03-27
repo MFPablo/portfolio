@@ -1,7 +1,42 @@
 "use client";
 
-import { useCallback } from "react";
 import { motion } from "framer-motion";
+import { useTheme } from "@/context/theme-context";
+
+function MatrixChar({ index }: { index: number }) {
+  const hash = (index * 2654435761) >>> 0;
+  const chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789";
+  const char = chars[hash % chars.length];
+  const x = (hash * 7) % 100;
+  const duration = ((hash * 13) % 8) + 4;
+  const delay = ((hash * 17) % 10);
+  const fontSize = (hash % 3) + 10;
+
+  return (
+    <motion.div
+      className="absolute font-mono"
+      style={{
+        left: `${x}%`,
+        fontSize: `${fontSize}px`,
+        color: `rgba(0, 255, 65, ${0.3 + (hash % 5) * 0.1})`,
+        textShadow: '0 0 8px rgba(0, 255, 65, 0.5)',
+      }}
+      initial={{ y: "-10vh", opacity: 0 }}
+      animate={{
+        y: "110vh",
+        opacity: [0, 0.9, 0.9, 0],
+      }}
+      transition={{
+        duration,
+        delay,
+        repeat: Infinity,
+        ease: "linear",
+      }}
+    >
+      {char}
+    </motion.div>
+  );
+}
 
 function Particle({ index }: { index: number }) {
   // Deterministic pseudo-random from index
@@ -39,15 +74,20 @@ function Particle({ index }: { index: number }) {
 }
 
 export function Particles({ count = 30 }: { count?: number }) {
-  const particles = useCallback(() => {
-    return Array.from({ length: count }, (_, i) => (
+  const { theme } = useTheme();
+
+  const elements = Array.from({ length: count }, (_, i) =>
+    theme === "glitch-terminal" ? (
+      <MatrixChar key={i} index={i} />
+    ) : (
       <Particle key={i} index={i} />
-    ));
-  }, [count]);
+    )
+  );
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {particles()}
+      {elements}
+      {theme === "glitch-terminal" && <div className="scanlines" />}
     </div>
   );
 }

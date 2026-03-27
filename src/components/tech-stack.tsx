@@ -4,18 +4,11 @@ import { useRef, useEffect, useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { TECH_NODES, TECH_CONNECTIONS, type TechNode } from "@/lib/constants";
-
-const categoryColors: Record<string, string> = {
-  framework: "#00e5ff",
-  database: "#a855f7",
-  devops: "#4ade80",
-  testing: "#f97316",
-  monitoring: "#ec4899",
-  ai: "#facc15",
-};
+import { useTheme } from "@/context/theme-context";
 
 export function TechStack() {
   const t = useTranslations("techStack");
+  const { theme } = useTheme();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
@@ -23,6 +16,24 @@ export function TechStack() {
   const animFrameRef = useRef<number>(0);
   const timeRef = useRef(0);
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
+
+  const categoryColors: Record<string, string> = theme === "glitch-terminal"
+    ? {
+        framework: "#00ff41",
+        database: "#ff00ff",
+        devops: "#00ff41",
+        testing: "#ff00ff",
+        monitoring: "#00ff41",
+        ai: "#ff00ff",
+      }
+    : {
+        framework: "#00e5ff",
+        database: "#a855f7",
+        devops: "#4ade80",
+        testing: "#f97316",
+        monitoring: "#ec4899",
+        ai: "#facc15",
+      };
 
   const getNodePosition = useCallback(
     (node: TechNode, width: number, height: number, time: number, mouseX: number, mouseY: number) => {
@@ -54,6 +65,28 @@ export function TechStack() {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const primaryRGB = theme === "glitch-terminal" ? "0, 255, 65" : "0, 229, 255";
+    const primaryHex = theme === "glitch-terminal" ? "#00ff41" : "#00e5ff";
+    const gridAlpha = theme === "glitch-terminal" ? 0.06 : 0.03;
+
+    const currentCategoryColors: Record<string, string> = theme === "glitch-terminal"
+      ? {
+          framework: "#00ff41",
+          database: "#ff00ff",
+          devops: "#00ff41",
+          testing: "#ff00ff",
+          monitoring: "#00ff41",
+          ai: "#ff00ff",
+        }
+      : {
+          framework: "#00e5ff",
+          database: "#a855f7",
+          devops: "#4ade80",
+          testing: "#f97316",
+          monitoring: "#ec4899",
+          ai: "#facc15",
+        };
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = container.getBoundingClientRect();
@@ -131,7 +164,7 @@ export function TechStack() {
       ctx.clearRect(0, 0, width, height);
 
       // Draw grid background
-      ctx.strokeStyle = "rgba(0, 229, 255, 0.03)";
+      ctx.strokeStyle = `rgba(${primaryRGB}, ${gridAlpha})`;
       ctx.lineWidth = 1;
       const gridSize = 40;
       for (let x = 0; x < width; x += gridSize) {
@@ -171,10 +204,10 @@ export function TechStack() {
         ctx.lineTo(toPos.x, toPos.y);
 
         if (isHighlighted) {
-          ctx.strokeStyle = `rgba(0, 229, 255, ${0.6 + pulse * 0.4})`;
+          ctx.strokeStyle = `rgba(${primaryRGB}, ${0.6 + pulse * 0.4})`;
           ctx.lineWidth = 2;
           // Glow effect
-          ctx.shadowColor = "#00e5ff";
+          ctx.shadowColor = primaryHex;
           ctx.shadowBlur = 10;
         } else {
           ctx.strokeStyle = `rgba(255, 255, 255, ${0.04 + pulse * 0.02})`;
@@ -188,7 +221,7 @@ export function TechStack() {
       // Draw nodes
       for (const node of TECH_NODES) {
         const pos = positions.get(node.name)!;
-        const color = categoryColors[node.category] || "#00e5ff";
+        const color = currentCategoryColors[node.category] || primaryHex;
         const isHovered = node.name === hovered;
         const isConnected =
           hovered &&
@@ -245,7 +278,7 @@ export function TechStack() {
       container.removeEventListener("touchmove", handleTouchMove);
       container.removeEventListener("touchend", handleTouchEnd);
     };
-  }, [getNodePosition]);
+  }, [getNodePosition, theme]);
 
   return (
     <section id="tech-stack" className="py-16 sm:py-32 px-4 sm:px-6 md:px-16 lg:px-24">
@@ -275,7 +308,15 @@ export function TechStack() {
 
           {/* Hovered node tooltip */}
           {hoveredNode && (
-            <div className="absolute top-4 right-4 px-4 py-2 bg-black/60 backdrop-blur-sm border border-cyber-cyan/30 rounded font-mono text-sm text-cyber-cyan">
+            <div
+              className="absolute top-4 right-4 px-4 py-2 bg-black/60 backdrop-blur-sm rounded font-mono text-sm"
+              style={{
+                color: 'var(--theme-primary)',
+                borderWidth: 1,
+                borderStyle: 'solid',
+                borderColor: 'color-mix(in srgb, var(--theme-primary) 30%, transparent)',
+              }}
+            >
               {hoveredNode}
             </div>
           )}
