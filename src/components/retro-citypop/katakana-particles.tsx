@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const KATAKANA = ["シティ", "ポップ", "東京", "ネオン", "夜", "夢", "音楽", "光", "風", "波", "星", "虹", "空", "海", "花", "月", "雨", "雲", "炎", "影"];
 
-const COLORS = ["#E8A0BF", "#C9B8DB", "#7AACB3", "#D4956B"];
+const COLORS = ["#D4836B", "#B5A3C4", "#85B5B0", "#E8B87A"];
 
 function KatakanaChar({ index }: { index: number }) {
   const hash = (index * 2654435761) >>> 0;
@@ -14,7 +14,7 @@ function KatakanaChar({ index }: { index: number }) {
   const duration = ((hash * 13) % 15) + 10;
   const delay = ((hash * 17) % 12);
   const fontSize = (hash % 3) + 12;
-  const opacity = 0.1 + (hash % 3) * 0.06;
+  const opacity = 0.12 + (hash % 3) * 0.07;
 
   return (
     <motion.div

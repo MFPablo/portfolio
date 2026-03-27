@@ -46,10 +46,10 @@ export function CustomCursor() {
         const progress = i / trail.length;
         const alpha = progress * 0.4;
         const radius = progress * 3;
-        // Gradient from soft lavender to dusty rose
-        const r = Math.round(201 + (232 - 201) * progress);
-        const g = Math.round(184 + (160 - 184) * progress);
-        const b = Math.round(219 + (191 - 219) * progress);
+        // Gradient from soft lavender to burnt coral
+        const r = Math.round(181 + (212 - 181) * progress);
+        const g = Math.round(163 + (131 - 163) * progress);
+        const b = Math.round(196 + (107 - 196) * progress);
         ctx.beginPath();
         ctx.arc(trail[i].x, trail[i].y, radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
@@ -81,8 +81,8 @@ export function CustomCursor() {
         style={{
           left: springX,
           top: springY,
-          border: "1px solid rgba(232, 160, 191, 0.5)",
-          boxShadow: "0 0 10px rgba(232, 160, 191, 0.3)",
+          border: "1px solid rgba(212, 131, 107, 0.4)",
+          boxShadow: "0 0 10px rgba(212, 131, 107, 0.25)",
         }}
       />
       {/* Inner dot */}
@@ -91,8 +91,8 @@ export function CustomCursor() {
         style={{
           left: cursorX,
           top: cursorY,
-          backgroundColor: "#E8A0BF",
-          boxShadow: "0 0 8px rgba(232, 160, 191, 0.6)",
+          backgroundColor: "#D4836B",
+          boxShadow: "0 0 8px rgba(212, 131, 107, 0.5)",
         }}
       />
     </>
