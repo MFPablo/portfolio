@@ -1,13 +1,27 @@
-import { useTranslations } from "next-intl";
+import { Navbar } from "@/components/navbar";
+import { Hero } from "@/components/hero";
+import { Services } from "@/components/services";
+import { TechStack } from "@/components/tech-stack";
+import { Contact } from "@/components/contact";
+import {
+  Portfolio,
+  Particles,
+  CustomCursor,
+} from "@/components/dynamic-client-components";
 
 export default function Home() {
-  const t = useTranslations("hero");
-
   return (
-    <main className="min-h-screen flex items-center justify-center">
-      <h1 className="font-display text-6xl font-bold shimmer-text">
-        {t("name")}
-      </h1>
-    </main>
+    <>
+      <CustomCursor />
+      <Particles count={25} />
+      <Navbar />
+      <main>
+        <Hero />
+        <Services />
+        <TechStack />
+        <Portfolio />
+        <Contact />
+      </main>
+    </>
   );
 }
