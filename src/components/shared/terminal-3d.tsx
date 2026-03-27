@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect, useMemo, useCallback } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { RoundedBox, Text, Float } from "@react-three/drei";
 import * as THREE from "three";
@@ -121,36 +121,45 @@ function Monitor({
 
   const { primary, screenColor, screenEmissive } = colors;
 
-  const screenMaterial = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: screenColor,
-        emissive: screenEmissive,
-        emissiveIntensity: 0.5,
-      }),
-    [screenColor, screenEmissive]
+  const screenMaterialRef = useRef<THREE.MeshStandardMaterial>(
+    new THREE.MeshStandardMaterial({
+      color: screenColor,
+      emissive: screenEmissive,
+      emissiveIntensity: 0.5,
+    })
   );
 
-  const frameMaterial = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: "#1a1a2e",
-        metalness: 0.8,
-        roughness: 0.2,
-      }),
-    []
+  useEffect(() => {
+    const mat = screenMaterialRef.current;
+    mat.color.set(screenColor);
+    mat.emissive.set(screenEmissive);
+    mat.needsUpdate = true;
+  }, [screenColor, screenEmissive]);
+
+  useEffect(() => {
+    return () => {
+      screenMaterialRef.current.dispose();
+    };
+  }, []);
+
+  const frameMaterialRef = useRef<THREE.MeshStandardMaterial>(
+    new THREE.MeshStandardMaterial({
+      color: "#1a1a2e",
+      metalness: 0.8,
+      roughness: 0.2,
+    })
   );
 
   return (
     <Float speed={2} rotationIntensity={0.1} floatIntensity={0.3}>
       <group ref={groupRef}>
         <RoundedBox args={[3.2, 2.2, 0.15]} radius={0.08} smoothness={4}>
-          <primitive object={frameMaterial} attach="material" />
+          <primitive object={frameMaterialRef.current} attach="material" />
         </RoundedBox>
 
         <mesh position={[0, 0, 0.06]}>
           <planeGeometry args={[2.9, 1.9]} />
-          <primitive object={screenMaterial} attach="material" />
+          <primitive object={screenMaterialRef.current} attach="material" />
         </mesh>
 
         <mesh position={[0, 0, 0.05]}>
@@ -170,11 +179,11 @@ function Monitor({
 
         <mesh position={[0, -1.3, -0.1]}>
           <boxGeometry args={[0.3, 0.5, 0.1]} />
-          <primitive object={frameMaterial} attach="material" />
+          <primitive object={frameMaterialRef.current} attach="material" />
         </mesh>
         <mesh position={[0, -1.55, 0]}>
           <boxGeometry args={[1, 0.05, 0.5]} />
-          <primitive object={frameMaterial} attach="material" />
+          <primitive object={frameMaterialRef.current} attach="material" />
         </mesh>
       </group>
     </Float>
@@ -186,8 +195,13 @@ export function Terminal3D({ colors }: { colors: TerminalThemeConfig }) {
   const mouseRef = useRef({ x: 0, y: 0 });
   const [phase, setPhase] = useState<Phase>("boot");
   const [lines, setLines] = useState<string[]>([]);
-  const containerRef = useRef<HTMLDivElement>(null);
   const rebootTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useEffect(() => {
+    return () => {
+      rebootTimersRef.current.forEach(clearTimeout);
+    };
+  }, []);
 
   // Mouse tracking
   useEffect(() => {
@@ -301,7 +315,6 @@ export function Terminal3D({ colors }: { colors: TerminalThemeConfig }) {
 
   return (
     <div
-      ref={containerRef}
       className="relative w-full h-full"
       onClick={handleClick}
     >
