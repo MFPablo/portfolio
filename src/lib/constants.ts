@@ -31,33 +31,130 @@ export const PROJECTS = [
   },
 ] as const;
 
-export const TECH_STACK = [
-  { name: "React", category: "framework" },
-  { name: "Next.js", category: "framework" },
-  { name: "TypeScript", category: "framework" },
-  { name: "JavaScript", category: "framework" },
-  { name: "Node.js", category: "framework" },
-  { name: "Deno", category: "framework" },
-  { name: "Bun", category: "framework" },
-  { name: "Hono", category: "framework" },
-  { name: "Express", category: "framework" },
-  { name: "MySQL", category: "database" },
-  { name: "PostgreSQL", category: "database" },
-  { name: "Redis", category: "database" },
-  { name: "Prisma", category: "database" },
-  { name: "Firebase", category: "database" },
-  { name: "Docker", category: "devops" },
-  { name: "Kubernetes", category: "devops" },
-  { name: "Vercel", category: "devops" },
-  { name: "Git", category: "devops" },
-  { name: "Playwright", category: "testing" },
-  { name: "Cypress", category: "testing" },
-  { name: "Selenium", category: "testing" },
-  { name: "Jest", category: "testing" },
-  { name: "K6", category: "testing" },
-  { name: "Grafana", category: "monitoring" },
-  { name: "Prometheus", category: "monitoring" },
-] as const;
+export interface TechNode {
+  name: string;
+  category: string;
+  x: number; // 0-1 normalized
+  y: number; // 0-1 normalized
+}
+
+export interface TechConnection {
+  from: string;
+  to: string;
+}
+
+export const TECH_NODES: TechNode[] = [
+  // Frameworks - left area
+  { name: "React", category: "framework", x: 0.12, y: 0.35 },
+  { name: "Next.js", category: "framework", x: 0.18, y: 0.25 },
+  { name: "TypeScript", category: "framework", x: 0.08, y: 0.5 },
+  { name: "JavaScript", category: "framework", x: 0.05, y: 0.65 },
+  { name: "Node.js", category: "framework", x: 0.22, y: 0.55 },
+  { name: "Deno", category: "framework", x: 0.15, y: 0.7 },
+  { name: "Bun", category: "framework", x: 0.25, y: 0.68 },
+  { name: "Hono", category: "framework", x: 0.3, y: 0.45 },
+  { name: "Express", category: "framework", x: 0.28, y: 0.6 },
+  { name: "Vite", category: "framework", x: 0.1, y: 0.2 },
+
+  // Databases - bottom-left
+  { name: "MySQL", category: "database", x: 0.35, y: 0.75 },
+  { name: "PostgreSQL", category: "database", x: 0.4, y: 0.85 },
+  { name: "Redis", category: "database", x: 0.3, y: 0.85 },
+  { name: "Prisma", category: "database", x: 0.25, y: 0.8 },
+  { name: "Firebase", category: "database", x: 0.45, y: 0.78 },
+  { name: "Supabase", category: "database", x: 0.5, y: 0.88 },
+
+  // Vector DBs - center, bridging DB and AI
+  { name: "Pinecone", category: "database", x: 0.55, y: 0.7 },
+  { name: "Weaviate", category: "database", x: 0.6, y: 0.75 },
+  { name: "ChromaDB", category: "database", x: 0.58, y: 0.82 },
+
+  // DevOps - top
+  { name: "Docker", category: "devops", x: 0.4, y: 0.12 },
+  { name: "Kubernetes", category: "devops", x: 0.5, y: 0.08 },
+  { name: "Vercel", category: "devops", x: 0.3, y: 0.15 },
+  { name: "Git", category: "devops", x: 0.45, y: 0.2 },
+
+  // Testing - bottom-right
+  { name: "Playwright", category: "testing", x: 0.82, y: 0.78 },
+  { name: "Cypress", category: "testing", x: 0.88, y: 0.85 },
+  { name: "Selenium", category: "testing", x: 0.92, y: 0.75 },
+  { name: "Jest", category: "testing", x: 0.85, y: 0.68 },
+  { name: "K6", category: "testing", x: 0.78, y: 0.88 },
+
+  // Monitoring - top-right area near devops
+  { name: "Grafana", category: "monitoring", x: 0.6, y: 0.15 },
+  { name: "Prometheus", category: "monitoring", x: 0.65, y: 0.1 },
+
+  // AI/ML - center-right (prominent)
+  { name: "Vercel AI SDK", category: "ai", x: 0.55, y: 0.4 },
+  { name: "OpenAI", category: "ai", x: 0.65, y: 0.35 },
+  { name: "Anthropic", category: "ai", x: 0.7, y: 0.42 },
+  { name: "LangChain", category: "ai", x: 0.6, y: 0.5 },
+  { name: "Ollama", category: "ai", x: 0.75, y: 0.3 },
+  { name: "LM Studio", category: "ai", x: 0.82, y: 0.35 },
+  { name: "Hugging Face", category: "ai", x: 0.7, y: 0.55 },
+  { name: "Python", category: "ai", x: 0.5, y: 0.55 },
+  { name: "TensorFlow", category: "ai", x: 0.55, y: 0.62 },
+  { name: "RAG", category: "ai", x: 0.65, y: 0.6 },
+  { name: "Continue", category: "ai", x: 0.85, y: 0.45 },
+  { name: "Whisper", category: "ai", x: 0.78, y: 0.52 },
+  { name: "Piper", category: "ai", x: 0.82, y: 0.58 },
+  { name: "Resend", category: "ai", x: 0.45, y: 0.35 },
+];
+
+export const TECH_CONNECTIONS: TechConnection[] = [
+  // Framework connections
+  { from: "React", to: "Next.js" },
+  { from: "React", to: "TypeScript" },
+  { from: "React", to: "Vite" },
+  { from: "Next.js", to: "Vercel" },
+  { from: "Next.js", to: "Prisma" },
+  { from: "Next.js", to: "Hono" },
+  { from: "Next.js", to: "TypeScript" },
+  { from: "Node.js", to: "Express" },
+  { from: "Node.js", to: "Hono" },
+  { from: "Node.js", to: "Bun" },
+  { from: "Node.js", to: "Deno" },
+  { from: "TypeScript", to: "JavaScript" },
+  // DB connections
+  { from: "Supabase", to: "PostgreSQL" },
+  { from: "Supabase", to: "Firebase" },
+  { from: "Prisma", to: "MySQL" },
+  { from: "Prisma", to: "PostgreSQL" },
+  { from: "Redis", to: "MySQL" },
+  // DevOps connections
+  { from: "Docker", to: "Kubernetes" },
+  { from: "Vercel", to: "Git" },
+  // Testing connections
+  { from: "Playwright", to: "Cypress" },
+  { from: "Playwright", to: "Selenium" },
+  { from: "Jest", to: "Playwright" },
+  // Monitoring connections
+  { from: "Grafana", to: "Prometheus" },
+  { from: "Grafana", to: "K6" },
+  // AI connections
+  { from: "OpenAI", to: "LangChain" },
+  { from: "OpenAI", to: "Vercel AI SDK" },
+  { from: "OpenAI", to: "Anthropic" },
+  { from: "Anthropic", to: "Vercel AI SDK" },
+  { from: "Anthropic", to: "LangChain" },
+  { from: "LangChain", to: "RAG" },
+  { from: "LangChain", to: "Python" },
+  { from: "Whisper", to: "Piper" },
+  { from: "Whisper", to: "Hugging Face" },
+  { from: "Piper", to: "Hugging Face" },
+  { from: "Hugging Face", to: "Python" },
+  { from: "Python", to: "TensorFlow" },
+  { from: "Pinecone", to: "RAG" },
+  { from: "Pinecone", to: "Weaviate" },
+  { from: "Weaviate", to: "ChromaDB" },
+  { from: "ChromaDB", to: "RAG" },
+  { from: "Ollama", to: "LM Studio" },
+  { from: "Ollama", to: "Continue" },
+  { from: "LM Studio", to: "Continue" },
+  { from: "Vercel AI SDK", to: "Next.js" },
+];
 
 export const SERVICES = [
   { key: "fullstack", icon: "code" },

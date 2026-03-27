@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useEffect, useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { TECH_STACK } from "@/lib/constants";
+import { motion } from "framer-motion";
+import { TECH_NODES, TECH_CONNECTIONS, type TechNode } from "@/lib/constants";
 
 const categoryColors: Record<string, string> = {
   framework: "#00e5ff",
@@ -11,69 +11,206 @@ const categoryColors: Record<string, string> = {
   devops: "#4ade80",
   testing: "#f97316",
   monitoring: "#ec4899",
+  ai: "#facc15",
 };
-
-function TechItem({
-  name,
-  category,
-  index,
-}: {
-  name: string;
-  category: string;
-  index: number;
-}) {
-  const color = categoryColors[category] || "#00e5ff";
-
-  const seed = index * 2654435761;
-  const col = index % 5;
-  const row = Math.floor(index / 5);
-  const totalRows = Math.ceil(TECH_STACK.length / 5);
-  const offsetX = ((seed % 40) - 20);
-  const offsetY = ((seed % 30) - 15);
-
-  return (
-    <motion.div
-      className="absolute cursor-none select-none"
-      style={{
-        left: `${col * 18 + 5 + offsetX * 0.2}%`,
-        top: `${(row / totalRows) * 80 + 5 + offsetY * 0.2}%`,
-      }}
-      initial={{ opacity: 0, scale: 0 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.03 }}
-      whileHover={{ scale: 1.3, zIndex: 10 }}
-    >
-      <motion.div
-        className="px-4 py-2 rounded-lg border border-white/10 bg-white/[0.03] backdrop-blur-sm font-mono text-sm whitespace-nowrap transition-all duration-300"
-        whileHover={{
-          borderColor: color,
-          boxShadow: `0 0 15px ${color}40, 0 0 30px ${color}20`,
-        }}
-        style={{ color }}
-      >
-        {name}
-      </motion.div>
-    </motion.div>
-  );
-}
 
 export function TechStack() {
   const t = useTranslations("techStack");
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springX = useSpring(mouseX, { stiffness: 50, damping: 20 });
-  const springY = useSpring(mouseY, { stiffness: 50, damping: 20 });
+  const mouseRef = useRef({ x: 0, y: 0 });
+  const hoveredRef = useRef<string | null>(null);
+  const animFrameRef = useRef<number>(0);
+  const timeRef = useRef(0);
+  const [hoveredNode, setHoveredNode] = useState<string | null>(null);
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    mouseX.set((e.clientX - centerX) * 0.02);
-    mouseY.set((e.clientY - centerY) * 0.02);
-  };
+  const getNodePosition = useCallback(
+    (node: TechNode, width: number, height: number, time: number, mouseX: number, mouseY: number) => {
+      // Base position from normalized coords
+      const baseX = node.x * width;
+      const baseY = node.y * height;
+
+      // Floating micro-movement (unique per node based on name hash)
+      const hash = node.name.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+      const floatX = Math.sin(time * 0.5 + hash) * 3;
+      const floatY = Math.cos(time * 0.7 + hash * 1.3) * 3;
+
+      // Mouse parallax (subtle gravity toward cursor)
+      const parallaxX = (mouseX - 0.5) * 15;
+      const parallaxY = (mouseY - 0.5) * 15;
+
+      return {
+        x: baseX + floatX + parallaxX,
+        y: baseY + floatY + parallaxY,
+      };
+    },
+    []
+  );
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = container.getBoundingClientRect();
+      mouseRef.current = {
+        x: (e.clientX - rect.left) / rect.width,
+        y: (e.clientY - rect.top) / rect.height,
+      };
+
+      // Check hover
+      const width = canvas.width;
+      const height = canvas.height;
+      let found: string | null = null;
+      for (const node of TECH_NODES) {
+        const pos = getNodePosition(node, width, height, timeRef.current, mouseRef.current.x, mouseRef.current.y);
+        const dx = (e.clientX - rect.left) * (width / rect.width) - pos.x;
+        const dy = (e.clientY - rect.top) * (height / rect.height) - pos.y;
+        if (Math.sqrt(dx * dx + dy * dy) < 30) {
+          found = node.name;
+          break;
+        }
+      }
+      hoveredRef.current = found;
+      setHoveredNode(found);
+    };
+
+    const handleMouseLeave = () => {
+      hoveredRef.current = null;
+      setHoveredNode(null);
+    };
+
+    container.addEventListener("mousemove", handleMouseMove);
+    container.addEventListener("mouseleave", handleMouseLeave);
+
+    const draw = () => {
+      timeRef.current += 0.016;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = container.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      const width = rect.width;
+      const height = rect.height;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw grid background
+      ctx.strokeStyle = "rgba(0, 229, 255, 0.03)";
+      ctx.lineWidth = 1;
+      const gridSize = 40;
+      for (let x = 0; x < width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      const mouse = mouseRef.current;
+      const hovered = hoveredRef.current;
+      const time = timeRef.current;
+
+      // Pre-compute positions
+      const positions = new Map<string, { x: number; y: number }>();
+      for (const node of TECH_NODES) {
+        positions.set(node.name, getNodePosition(node, width, height, time, mouse.x, mouse.y));
+      }
+
+      // Draw connections
+      for (const conn of TECH_CONNECTIONS) {
+        const fromPos = positions.get(conn.from);
+        const toPos = positions.get(conn.to);
+        if (!fromPos || !toPos) continue;
+
+        const isHighlighted = hovered && (conn.from === hovered || conn.to === hovered);
+        const pulse = Math.sin(time * 2) * 0.3 + 0.5;
+
+        ctx.beginPath();
+        ctx.moveTo(fromPos.x, fromPos.y);
+        ctx.lineTo(toPos.x, toPos.y);
+
+        if (isHighlighted) {
+          ctx.strokeStyle = `rgba(0, 229, 255, ${0.6 + pulse * 0.4})`;
+          ctx.lineWidth = 2;
+          // Glow effect
+          ctx.shadowColor = "#00e5ff";
+          ctx.shadowBlur = 10;
+        } else {
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.04 + pulse * 0.02})`;
+          ctx.lineWidth = 1;
+          ctx.shadowBlur = 0;
+        }
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+
+      // Draw nodes
+      for (const node of TECH_NODES) {
+        const pos = positions.get(node.name)!;
+        const color = categoryColors[node.category] || "#00e5ff";
+        const isHovered = node.name === hovered;
+        const isConnected =
+          hovered &&
+          TECH_CONNECTIONS.some(
+            (c) =>
+              (c.from === hovered && c.to === node.name) ||
+              (c.to === hovered && c.from === node.name)
+          );
+
+        const nodeRadius = isHovered ? 6 : isConnected ? 5 : 4;
+        const alpha = isHovered ? 1 : isConnected ? 0.9 : 0.6;
+
+        // Outer glow
+        if (isHovered || isConnected) {
+          const gradient = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, 25);
+          gradient.addColorStop(0, `${color}40`);
+          gradient.addColorStop(1, `${color}00`);
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 25, 0, Math.PI * 2);
+          ctx.fillStyle = gradient;
+          ctx.fill();
+        }
+
+        // Node dot
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, nodeRadius, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Label
+        if (isHovered || isConnected) {
+          ctx.font = `${isHovered ? "bold " : ""}11px "JetBrains Mono", monospace`;
+          ctx.fillStyle = color;
+          ctx.globalAlpha = isHovered ? 1 : 0.8;
+          ctx.textAlign = "center";
+          ctx.fillText(node.name, pos.x, pos.y - 14);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      animFrameRef.current = requestAnimationFrame(draw);
+    };
+
+    animFrameRef.current = requestAnimationFrame(draw);
+
+    return () => {
+      cancelAnimationFrame(animFrameRef.current);
+      container.removeEventListener("mousemove", handleMouseMove);
+      container.removeEventListener("mouseleave", handleMouseLeave);
+    };
+  }, [getNodePosition]);
 
   return (
     <section id="tech-stack" className="py-32 px-6 md:px-16 lg:px-24">
@@ -87,24 +224,39 @@ export function TechStack() {
           {t("title")}
         </motion.h2>
 
-        <div
+        <motion.div
           ref={containerRef}
-          onMouseMove={handleMouseMove}
-          className="relative h-[500px] md:h-[600px]"
+          className="relative h-[500px] md:h-[700px] cursor-none"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1 }}
         >
-          <motion.div
-            className="relative w-full h-full"
-            style={{ x: springX, y: springY }}
-          >
-            {TECH_STACK.map((tech, i) => (
-              <TechItem
-                key={tech.name}
-                name={tech.name}
-                category={tech.category}
-                index={i}
-              />
-            ))}
-          </motion.div>
+          <canvas
+            ref={canvasRef}
+            className="w-full h-full"
+            style={{ display: "block" }}
+          />
+
+          {/* Hovered node tooltip */}
+          {hoveredNode && (
+            <div className="absolute top-4 right-4 px-4 py-2 bg-black/60 backdrop-blur-sm border border-cyber-cyan/30 rounded font-mono text-sm text-cyber-cyan">
+              {hoveredNode}
+            </div>
+          )}
+        </motion.div>
+
+        {/* Mobile fallback — simple grid */}
+        <div className="md:hidden mt-8 grid grid-cols-3 gap-2">
+          {TECH_NODES.map((tech) => (
+            <div
+              key={tech.name}
+              className="px-2 py-1.5 rounded border border-white/10 bg-white/[0.03] font-mono text-xs text-center"
+              style={{ color: categoryColors[tech.category] }}
+            >
+              {tech.name}
+            </div>
+          ))}
         </div>
       </div>
     </section>
