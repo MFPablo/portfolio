@@ -1,0 +1,32 @@
+/* Brutalist Tech theme styles */
+
+/* Marquee animation - scrolls content horizontally */
+@keyframes bt-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes bt-marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.bt-marquee-left {
+  animation: bt-marquee-left 30s linear infinite;
+}
+
+.bt-marquee-right {
+  animation: bt-marquee-right 30s linear infinite;
+}
+
+/* Override all border-radius within brutalist theme */
+.bt-no-radius,
+.bt-no-radius * {
+  border-radius: 0 !important;
+}
+
+/* Kill all transitions within brutalist theme */
+.bt-instant,
+.bt-instant * {
+  transition-duration: 0s !important;
+}
