@@ -1,0 +1,44 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "techStack": "Tech Stack",
+    "portfolio": "Portfolio",
+    "contact": "Contact"
+  },
+  "hero": {
+    "name": "PABLO MANFREDI",
+    "roles": ["Full Stack Developer", "Automation Engineer", "API Architect"],
+    "downloadCV": "Download CV"
+  },
+  "services": {
+    "title": "Services",
+    "fullstack": {
+      "title": "Full Stack Development",
+      "description": "Modern web apps with React, Next.js, and TypeScript. Scalable architectures from frontend to backend."
+    },
+    "automation": {
+      "title": "Automation & Testing",
+      "description": "E2E pipelines with Playwright, Cypress, and Selenium. Workflow automation and performance testing."
+    },
+    "api": {
+      "title": "API & Backend",
+      "description": "REST APIs, serverless with Hono, message queues with Redis. Database management with Prisma."
+    },
+    "devops": {
+      "title": "DevOps & Infra",
+      "description": "Docker, Kubernetes, CI/CD. Deploy and infrastructure management on Vercel and Linux."
+    }
+  },
+  "techStack": {
+    "title": "Tech Stack"
+  },
+  "portfolio": {
+    "title": "Portfolio"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Got a project in mind? Let's talk.",
+    "downloadCV": "Download CV"
+  }
+}
