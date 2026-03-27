@@ -112,7 +112,7 @@ export function Portfolio() {
           {t("title")}
         </motion.h2>
 
-        <div className="h-[500px] md:h-[600px] cursor-none">
+        <div className="hidden md:block h-[500px] md:h-[600px] cursor-none">
           <Canvas camera={{ position: [0, 1.5, 6], fov: 50 }}>
             <Scene />
           </Canvas>

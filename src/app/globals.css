@@ -50,7 +50,7 @@ body::before {
   background: url("/noise.svg") repeat;
   opacity: 0.4;
   pointer-events: none;
-  z-index: 50;
+  z-index: 1;
 }
 
 .glow-border {

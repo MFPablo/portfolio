@@ -27,6 +27,7 @@ function TechItem({
   const seed = index * 2654435761;
   const col = index % 5;
   const row = Math.floor(index / 5);
+  const totalRows = Math.ceil(TECH_STACK.length / 5);
   const offsetX = ((seed % 40) - 20);
   const offsetY = ((seed % 30) - 15);
 
@@ -34,8 +35,8 @@ function TechItem({
     <motion.div
       className="absolute cursor-none select-none"
       style={{
-        left: `${col * 20 + 2 + offsetX * 0.3}%`,
-        top: `${row * 25 + 5 + offsetY * 0.3}%`,
+        left: `${col * 18 + 5 + offsetX * 0.2}%`,
+        top: `${(row / totalRows) * 80 + 5 + offsetY * 0.2}%`,
       }}
       initial={{ opacity: 0, scale: 0 }}
       whileInView={{ opacity: 1, scale: 1 }}

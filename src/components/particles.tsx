@@ -4,11 +4,13 @@ import { useCallback } from "react";
 import { motion } from "framer-motion";
 
 function Particle({ index }: { index: number }) {
-  const size = Math.random() * 3 + 1;
-  const x = Math.random() * 100;
-  const duration = Math.random() * 20 + 15;
-  const delay = Math.random() * 10;
-  const isCyan = Math.random() > 0.3;
+  // Deterministic pseudo-random from index
+  const hash = (index * 2654435761) >>> 0;
+  const size = (hash % 30) / 10 + 1;
+  const x = ((hash * 7) % 100);
+  const duration = ((hash * 13) % 20) + 15;
+  const delay = ((hash * 17) % 10);
+  const isCyan = (hash % 10) > 3;
 
   return (
     <motion.div

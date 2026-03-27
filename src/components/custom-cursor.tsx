@@ -61,9 +61,6 @@ export function CustomCursor() {
     };
   }, [cursorX, cursorY]);
 
-  const isTouchDevice = typeof window !== "undefined" && "ontouchstart" in window;
-  if (typeof window !== "undefined" && isTouchDevice) return null;
-
   return (
     <>
       <canvas
