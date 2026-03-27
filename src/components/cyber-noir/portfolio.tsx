@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { PROJECTS } from "@/lib/constants";
-import { useTheme } from "@/context/theme-context";
 
 function TypewriterURL({ url, isHovered }: { url: string; isHovered: boolean }) {
   const displayUrl = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -43,14 +42,9 @@ function TerminalCard({
   index: number;
 }) {
   const [isHovered, setIsHovered] = useState(false);
-  const { theme } = useTheme();
 
-  const themeColors = {
-    "cyber-noir": { primary: "#00e5ff", bgDeep: "#0a0a1a" },
-    "glitch-terminal": { primary: "#00ff41", bgDeep: "#0a0a0a" },
-    "brutalist-tech": { primary: "#ff0000", bgDeep: "#f0f0f0" },
-  };
-  const { primary, bgDeep } = themeColors[theme];
+  const primary = "#00e5ff";
+  const bgDeep = "#0a0a1a";
 
   return (
     <motion.a

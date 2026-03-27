@@ -4,10 +4,9 @@ import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { ScrollIndicator } from "./scroll-indicator";
-import { useTheme } from "@/context/theme-context";
 import dynamic from "next/dynamic";
 
-const Terminal3D = dynamic(() => import("./terminal-3d").then((m) => m.Terminal3D), {
+const Terminal3D = dynamic(() => import("@/components/shared/terminal-3d").then((m) => m.Terminal3D), {
   ssr: false,
   loading: () => (
     <div className="w-full h-[250px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
@@ -60,7 +59,6 @@ function Typewriter({ texts }: { texts: string[] }) {
 export function Hero() {
   const t = useTranslations("hero");
   const roles = t.raw("roles") as string[];
-  const { theme } = useTheme();
 
   return (
     <section
@@ -73,7 +71,7 @@ export function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className={`font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black shimmer-text leading-tight tracking-tighter ${theme === 'glitch-terminal' ? 'glitch-text' : ''}`}>
+          <h1 className="font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black shimmer-text leading-tight tracking-tighter">
             {t("name")}
           </h1>
           <div className="mt-4 sm:mt-6 text-lg sm:text-xl md:text-2xl">
@@ -88,7 +86,12 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="h-[250px] sm:h-[350px] md:h-[500px]"
         >
-          <Terminal3D />
+          <Terminal3D colors={{
+            primary: "#00e5ff",
+            accent: "#a855f7",
+            screenColor: "#0a0a1a",
+            screenEmissive: "#001a22",
+          }} />
         </motion.div>
       </div>
 

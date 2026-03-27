@@ -4,11 +4,18 @@ import { useRef, useEffect, useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { TECH_NODES, TECH_CONNECTIONS, type TechNode } from "@/lib/constants";
-import { useTheme } from "@/context/theme-context";
+
+const categoryColors: Record<string, string> = {
+  framework: "#00e5ff",
+  database: "#a855f7",
+  devops: "#4ade80",
+  testing: "#f97316",
+  monitoring: "#ec4899",
+  ai: "#facc15",
+};
 
 export function TechStack() {
   const t = useTranslations("techStack");
-  const { theme } = useTheme();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
@@ -16,34 +23,6 @@ export function TechStack() {
   const animFrameRef = useRef<number>(0);
   const timeRef = useRef(0);
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
-
-  const categoryColorMap: Record<string, Record<string, string>> = {
-    "cyber-noir": {
-      framework: "#00e5ff",
-      database: "#a855f7",
-      devops: "#4ade80",
-      testing: "#f97316",
-      monitoring: "#ec4899",
-      ai: "#facc15",
-    },
-    "glitch-terminal": {
-      framework: "#00ff41",
-      database: "#ff00ff",
-      devops: "#00ff41",
-      testing: "#ff00ff",
-      monitoring: "#00ff41",
-      ai: "#ff00ff",
-    },
-    "brutalist-tech": {
-      framework: "#000000",
-      database: "#ff0000",
-      devops: "#000000",
-      testing: "#ff0000",
-      monitoring: "#000000",
-      ai: "#ff0000",
-    },
-  };
-  const categoryColors: Record<string, string> = categoryColorMap[theme];
 
   const getNodePosition = useCallback(
     (node: TechNode, width: number, height: number, time: number, mouseX: number, mouseY: number) => {
@@ -76,16 +55,11 @@ export function TechStack() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const primaryMap = {
-      "cyber-noir": { rgb: "0, 229, 255", hex: "#00e5ff", gridAlpha: 0.03 },
-      "glitch-terminal": { rgb: "0, 255, 65", hex: "#00ff41", gridAlpha: 0.06 },
-      "brutalist-tech": { rgb: "255, 0, 0", hex: "#ff0000", gridAlpha: 0.06 },
-    };
-    const primaryRGB = primaryMap[theme].rgb;
-    const primaryHex = primaryMap[theme].hex;
-    const gridAlpha = primaryMap[theme].gridAlpha;
+    const primaryRGB = "0, 229, 255";
+    const primaryHex = "#00e5ff";
+    const gridAlpha = 0.03;
 
-    const currentCategoryColors: Record<string, string> = categoryColorMap[theme];
+    const currentCategoryColors = categoryColors;
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = container.getBoundingClientRect();
@@ -209,9 +183,7 @@ export function TechStack() {
           ctx.shadowColor = primaryHex;
           ctx.shadowBlur = 10;
         } else {
-          ctx.strokeStyle = theme === "brutalist-tech"
-            ? `rgba(0, 0, 0, ${0.06 + pulse * 0.03})`
-            : `rgba(255, 255, 255, ${0.04 + pulse * 0.02})`;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.04 + pulse * 0.02})`;
           ctx.lineWidth = 1;
           ctx.shadowBlur = 0;
         }
@@ -279,7 +251,7 @@ export function TechStack() {
       container.removeEventListener("touchmove", handleTouchMove);
       container.removeEventListener("touchend", handleTouchEnd);
     };
-  }, [getNodePosition, theme]);
+  }, [getNodePosition]);
 
   return (
     <section id="tech-stack" className="py-16 sm:py-32 px-4 sm:px-6 md:px-16 lg:px-24">
