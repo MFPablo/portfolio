@@ -5,43 +5,32 @@ import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { TECH_NODES } from "@/lib/constants";
 
-const CATEGORIES = ["framework", "database", "devops", "testing", "monitoring", "ai"] as const;
-
-const CATEGORY_LABELS: Record<string, string> = {
-  framework: "Frameworks",
-  database: "Databases",
-  devops: "DevOps",
-  testing: "Testing",
-  monitoring: "Monitoring",
-  ai: "AI / ML",
-};
-
 const BUILDING_COLORS = [
-  "#1a2a3a", "#1e2d3d", "#162535", "#1b2838", "#192c3c", "#1d2f3f",
+  "#8B7D72", "#7D7168", "#9B8E82", "#857868", "#8E8278", "#948779",
 ];
 
 function getBuildingHeight(name: string): number {
   const hash = name.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
-  return 50 + (hash % 50);
+  return 40 + (hash % 50);
 }
 
 function getBuildingWidth(name: string): number {
   const hash = name.split("").reduce((a, c) => a + c.charCodeAt(0) * 3, 0);
-  return 24 + (hash % 16);
+  return 16 + (hash % 12);
 }
 
 function BuildingWindows({ width, height, seed }: { width: number; height: number; seed: number }) {
   const windows: { x: number; y: number; lit: boolean }[] = [];
-  const cols = Math.floor((width - 6) / 7);
-  const rows = Math.floor((height - 10) / 9);
+  const cols = Math.max(1, Math.floor((width - 4) / 6));
+  const rows = Math.max(1, Math.floor((height - 8) / 8));
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const hash = ((seed + r * 7 + c * 13) * 2654435761) >>> 0;
       windows.push({
-        x: 4 + c * 7,
-        y: 6 + r * 9,
-        lit: hash % 3 !== 0, // ~66% of windows lit
+        x: 3 + c * 6,
+        y: 4 + r * 8,
+        lit: hash % 3 !== 0,
       });
     }
   }
@@ -55,12 +44,12 @@ function BuildingWindows({ width, height, seed }: { width: number; height: numbe
           style={{
             left: `${w.x}px`,
             top: `${w.y}px`,
-            width: "4px",
-            height: "5px",
+            width: "3px",
+            height: "4px",
             backgroundColor: w.lit
-              ? `rgba(240, 230, 216, ${0.3 + ((((seed + i) * 2654435761) >>> 0) % 5) * 0.12})`
+              ? `rgba(232, 184, 122, ${0.4 + ((((seed + i) * 2654435761) >>> 0) % 4) * 0.15})`
               : "transparent",
-            boxShadow: w.lit ? `0 0 3px rgba(212, 149, 107, 0.3)` : "none",
+            boxShadow: w.lit ? "0 0 2px rgba(232, 184, 122, 0.3)" : "none",
           }}
         />
       ))}
@@ -86,39 +75,38 @@ function Building({ name, index, isHovered, onHover, onLeave }: {
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
     >
-      {/* Name label on hover */}
       {isHovered && (
         <div
           className="absolute -top-7 left-1/2 -translate-x-1/2 font-mono text-[10px] whitespace-nowrap z-10 px-1.5 py-0.5 rounded"
           style={{
-            color: "#7AACB3",
-            textShadow: "0 0 6px rgba(122, 172, 179, 0.5)",
-            backgroundColor: "rgba(15, 26, 46, 0.9)",
+            color: "#D4836B",
+            textShadow: "0 0 4px rgba(212, 131, 107, 0.3)",
+            backgroundColor: "rgba(255, 245, 235, 0.95)",
+            border: "1px solid rgba(212, 131, 107, 0.2)",
           }}
         >
           {name}
         </div>
       )}
 
-      {/* Building */}
       <motion.div
         className="absolute bottom-0 left-0 right-0 rounded-t-sm overflow-hidden"
         style={{
           height: `${height}%`,
           backgroundColor: BUILDING_COLORS[colorIndex],
-          border: `1px solid rgba(232, 160, 191, ${isHovered ? 0.3 : 0.08})`,
+          border: `1px solid rgba(212, 131, 107, ${isHovered ? 0.25 : 0.06})`,
           borderBottom: "none",
           boxShadow: isHovered
-            ? "0 0 15px rgba(232, 160, 191, 0.15)"
+            ? "0 0 12px rgba(212, 131, 107, 0.12)"
             : "none",
           transition: "border-color 0.3s, box-shadow 0.3s",
         }}
         initial={{ scaleY: 0 }}
         whileInView={{ scaleY: 1 }}
         viewport={{ once: true }}
-        transition={{ delay: index * 0.02, duration: 0.5 }}
+        transition={{ delay: index * 0.015, duration: 0.4 }}
       >
-        <BuildingWindows width={width} height={Math.round(height * 1.6)} seed={index} />
+        <BuildingWindows width={width} height={Math.round(height * 1.4)} seed={index} />
       </motion.div>
     </div>
   );
@@ -141,71 +129,35 @@ export function TechStack() {
           {t("title")}
         </motion.h2>
 
-        <div className="space-y-12">
-          {CATEGORIES.map((category) => {
-            const techs = TECH_NODES.filter((n) => n.category === category);
-            if (techs.length === 0) return null;
+        <div className="relative">
+          {/* Single continuous skyline */}
+          <div className="flex items-end gap-[1px] h-[100px] sm:h-[140px] overflow-x-auto scrollbar-hide relative">
+            {TECH_NODES.map((node, i) => (
+              <Building
+                key={node.name}
+                name={node.name}
+                index={i}
+                isHovered={hoveredTech === node.name}
+                onHover={() => setHoveredTech(node.name)}
+                onLeave={() => setHoveredTech(null)}
+              />
+            ))}
+          </div>
 
-            return (
-              <motion.div
-                key={category}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
-                {/* Category label */}
-                <div
-                  className="text-sm mb-3 tracking-wider uppercase"
-                  style={{
-                    fontFamily: "var(--font-righteous), sans-serif",
-                    color: "#D4956B",
-                  }}
-                >
-                  {CATEGORY_LABELS[category]}
-                </div>
-
-                {/* Skyline container */}
-                <div className="relative">
-                  {/* Sky gradient */}
-                  <div
-                    className="absolute inset-0 rounded-lg"
-                    style={{
-                      background: "linear-gradient(180deg, rgba(15, 26, 46, 0) 0%, rgba(15, 26, 46, 0.4) 60%, rgba(122, 172, 179, 0.08) 100%)",
-                    }}
-                  />
-
-                  {/* Buildings row */}
-                  <div className="flex items-end gap-[2px] h-[120px] sm:h-[160px] overflow-x-auto scrollbar-hide relative pb-[1px]">
-                    {techs.map((node, i) => (
-                      <Building
-                        key={node.name}
-                        name={node.name}
-                        index={i}
-                        isHovered={hoveredTech === node.name}
-                        onHover={() => setHoveredTech(node.name)}
-                        onLeave={() => setHoveredTech(null)}
-                      />
-                    ))}
-                  </div>
-
-                  {/* Horizon / water reflection line */}
-                  <div
-                    className="h-[2px] w-full"
-                    style={{
-                      background: "linear-gradient(90deg, transparent 0%, rgba(122, 172, 179, 0.3) 30%, rgba(122, 172, 179, 0.3) 70%, transparent 100%)",
-                    }}
-                  />
-                  {/* Water reflection */}
-                  <div
-                    className="h-3 w-full"
-                    style={{
-                      background: "linear-gradient(180deg, rgba(122, 172, 179, 0.06) 0%, transparent 100%)",
-                    }}
-                  />
-                </div>
-              </motion.div>
-            );
-          })}
+          {/* Horizon line */}
+          <div
+            className="h-[1px] w-full"
+            style={{
+              background: "linear-gradient(90deg, transparent 0%, rgba(212, 131, 107, 0.3) 20%, rgba(232, 184, 122, 0.3) 50%, rgba(212, 131, 107, 0.3) 80%, transparent 100%)",
+            }}
+          />
+          {/* Subtle water reflection */}
+          <div
+            className="h-2 w-full"
+            style={{
+              background: "linear-gradient(180deg, rgba(133, 181, 176, 0.06) 0%, transparent 100%)",
+            }}
+          />
         </div>
       </div>
     </section>
