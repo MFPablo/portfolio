@@ -1,0 +1,89 @@
+/* Retro City Pop theme styles */
+
+/* Chrome text effect for headings */
+.rc-chrome-text {
+  background: linear-gradient(180deg, #fff 0%, #FF6B9D 40%, #FF9A5C 60%, #fff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Neon glow text */
+.rc-neon-pink {
+  text-shadow: 0 0 7px #FF6B9D, 0 0 20px #FF6B9D, 0 0 40px #FF6B9D;
+}
+
+.rc-neon-cyan {
+  text-shadow: 0 0 7px #7DF9FF, 0 0 20px #7DF9FF, 0 0 40px #7DF9FF;
+}
+
+.rc-neon-violet {
+  text-shadow: 0 0 7px #C77DFF, 0 0 20px #C77DFF, 0 0 40px #C77DFF;
+}
+
+/* Neon flicker on hover */
+@keyframes rc-neon-flicker {
+  0%, 100% { opacity: 1; }
+  5% { opacity: 0.7; }
+  10% { opacity: 1; }
+  15% { opacity: 0.85; }
+  20% { opacity: 1; }
+}
+
+.rc-neon-flicker:hover {
+  animation: rc-neon-flicker 0.4s ease-in-out;
+}
+
+/* Perspective grid animation */
+@keyframes rc-grid-scroll {
+  from { background-position-y: 0; }
+  to { background-position-y: 50px; }
+}
+
+.rc-grid-animate {
+  animation: rc-grid-scroll 2s linear infinite;
+}
+
+/* Equalizer bar pulse */
+@keyframes rc-eq-pulse {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.85); }
+}
+
+.rc-eq-pulse {
+  animation: rc-eq-pulse 1.5s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* Glow border for cards */
+.rc-glow-border {
+  border: 1px solid rgba(255, 107, 157, 0.2);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rc-glow-border:hover {
+  border-color: rgba(255, 107, 157, 0.6);
+  box-shadow: 0 0 15px rgba(255, 107, 157, 0.3), 0 0 30px rgba(127, 223, 255, 0.1);
+}
+
+/* Scanlines for equalizer */
+.rc-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 107, 157, 0.03) 2px,
+    rgba(255, 107, 157, 0.03) 4px
+  );
+  pointer-events: none;
+}
+
+/* Pink glow pulse for scroll indicator */
+@keyframes rc-glow-pulse {
+  0%, 100% { text-shadow: 0 0 5px #FF6B9D, 0 0 10px #FF6B9D; opacity: 0.6; }
+  50% { text-shadow: 0 0 15px #FF6B9D, 0 0 30px #FF6B9D; opacity: 1; }
+}
+
+.rc-glow-pulse {
+  animation: rc-glow-pulse 2s ease-in-out infinite;
+}
