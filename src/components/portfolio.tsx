@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, Suspense } from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import { Text, RoundedBox, Float } from "@react-three/drei";
 import * as THREE from "three";
 import { PROJECTS } from "@/lib/constants";
@@ -11,15 +11,18 @@ import { PROJECTS } from "@/lib/constants";
 function ProjectCard({
   name,
   url,
+  image,
   index,
   total,
 }: {
   name: string;
   url: string;
+  image: string;
   index: number;
   total: number;
 }) {
   const groupRef = useRef<THREE.Group>(null);
+  const texture = useLoader(THREE.TextureLoader, image);
   const angle = (index / total) * Math.PI * 2;
   const radius = 3;
 
@@ -55,13 +58,10 @@ function ProjectCard({
           <primitive object={material} attach="material" />
         </RoundedBox>
 
+        {/* Screen with screenshot texture */}
         <mesh position={[0, 0.1, 0.045]}>
           <planeGeometry args={[1.7, 0.9]} />
-          <meshStandardMaterial
-            color="#0a0a1a"
-            emissive="#001522"
-            emissiveIntensity={0.3}
-          />
+          <meshBasicMaterial map={texture} />
         </mesh>
 
         <Text
@@ -89,6 +89,7 @@ function Scene() {
           key={project.name}
           name={project.name}
           url={project.url}
+          image={project.image}
           index={i}
           total={PROJECTS.length}
         />
@@ -114,7 +115,9 @@ export function Portfolio() {
 
         <div className="hidden md:block h-[500px] md:h-[600px] cursor-none">
           <Canvas camera={{ position: [0, 1.5, 6], fov: 50 }}>
-            <Scene />
+            <Suspense fallback={null}>
+              <Scene />
+            </Suspense>
           </Canvas>
         </div>
 
