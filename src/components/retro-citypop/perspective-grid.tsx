@@ -12,8 +12,8 @@ export function PerspectiveGrid() {
               0deg,
               transparent,
               transparent 48px,
-              rgba(255, 107, 157, 0.08) 48px,
-              rgba(255, 107, 157, 0.08) 50px
+              rgba(184, 169, 232, 0.15) 48px,
+              rgba(184, 169, 232, 0.15) 50px
             )
           `,
           transform: "perspective(500px) rotateX(60deg)",
@@ -29,8 +29,8 @@ export function PerspectiveGrid() {
               90deg,
               transparent,
               transparent 48px,
-              rgba(199, 125, 255, 0.06) 48px,
-              rgba(199, 125, 255, 0.06) 50px
+              rgba(232, 120, 138, 0.1) 48px,
+              rgba(232, 120, 138, 0.1) 50px
             )
           `,
           transform: "perspective(500px) rotateX(60deg)",
