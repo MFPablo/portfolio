@@ -55,7 +55,7 @@ export function Services() {
               key={service.key}
               className="rc-glow-border rounded-lg p-5 sm:p-8 backdrop-blur-sm cursor-none"
               style={{
-                backgroundColor: "rgba(255, 255, 255, 0.6)",
+                backgroundColor: "rgba(15, 26, 46, 0.6)",
               }}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -63,7 +63,7 @@ export function Services() {
               transition={{ delay: i * 0.1 }}
               whileHover={{ y: -8 }}
             >
-              <div className="mb-4 w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: "rgba(244, 162, 97, 0.15)", color: "#F4A261", boxShadow: "0 0 15px rgba(244, 162, 97, 0.3)" }}>
+              <div className="mb-4 w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: "rgba(212, 149, 107, 0.15)", color: "#D4956B", boxShadow: "0 0 15px rgba(212, 149, 107, 0.3)" }}>
                 {ICONS[service.icon]}
               </div>
               <h3
@@ -72,7 +72,7 @@ export function Services() {
               >
                 {t(`${service.key}.title`)}
               </h3>
-              <p className="font-mono text-sm leading-relaxed text-[#2D2B55]/50">
+              <p className="font-mono text-sm leading-relaxed text-[#F0E6D8]/50">
                 {t(`${service.key}.description`)}
               </p>
             </motion.div>

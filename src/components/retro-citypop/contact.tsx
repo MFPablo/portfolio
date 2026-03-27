@@ -17,7 +17,7 @@ export function Contact() {
     <section id="contact" className="py-16 sm:py-32 px-4 sm:px-6 md:px-16 lg:px-24">
       <div className="max-w-3xl mx-auto text-center">
         <motion.h2
-          className="text-3xl sm:text-4xl md:text-5xl mb-4 rc-neon-pink text-[#E8788A]"
+          className="text-3xl sm:text-4xl md:text-5xl mb-4 rc-neon-pink text-[#E8A0BF]"
           style={{ fontFamily: "var(--font-righteous), sans-serif" }}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -27,7 +27,7 @@ export function Contact() {
         </motion.h2>
 
         <motion.p
-          className="font-mono text-sm sm:text-base text-[#2D2B55]/50 mb-10 sm:mb-16"
+          className="font-mono text-sm sm:text-base text-[#F0E6D8]/50 mb-10 sm:mb-16"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
