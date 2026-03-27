@@ -9,9 +9,10 @@ export function ScrollIndicator() {
       animate={{ y: [0, 8, 0] }}
       transition={{ duration: 2, repeat: Infinity }}
     >
-      <div className="w-5 h-8 rounded-full border border-cyber-cyan/40 flex items-start justify-center p-1.5">
+      <div className="w-5 h-8 rounded-full border flex items-start justify-center p-1.5" style={{ borderColor: 'color-mix(in srgb, var(--theme-primary) 40%, transparent)' }}>
         <motion.div
-          className="w-1 h-1.5 rounded-full bg-cyber-cyan"
+          className="w-1 h-1.5 rounded-full"
+          style={{ backgroundColor: 'var(--theme-primary)' }}
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         />
