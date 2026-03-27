@@ -84,8 +84,39 @@ export function TechStack() {
       setHoveredNode(null);
     };
 
+    const handleTouchMove = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      const rect = container.getBoundingClientRect();
+      mouseRef.current = {
+        x: (touch.clientX - rect.left) / rect.width,
+        y: (touch.clientY - rect.top) / rect.height,
+      };
+
+      const width = canvas.width;
+      const height = canvas.height;
+      let found: string | null = null;
+      for (const node of TECH_NODES) {
+        const pos = getNodePosition(node, width, height, timeRef.current, mouseRef.current.x, mouseRef.current.y);
+        const dx = (touch.clientX - rect.left) * (width / rect.width) - pos.x;
+        const dy = (touch.clientY - rect.top) * (height / rect.height) - pos.y;
+        if (Math.sqrt(dx * dx + dy * dy) < 40) {
+          found = node.name;
+          break;
+        }
+      }
+      hoveredRef.current = found;
+      setHoveredNode(found);
+    };
+
+    const handleTouchEnd = () => {
+      hoveredRef.current = null;
+      setHoveredNode(null);
+    };
+
     container.addEventListener("mousemove", handleMouseMove);
     container.addEventListener("mouseleave", handleMouseLeave);
+    container.addEventListener("touchmove", handleTouchMove, { passive: true });
+    container.addEventListener("touchend", handleTouchEnd);
 
     const draw = () => {
       timeRef.current += 0.016;
@@ -189,13 +220,15 @@ export function TechStack() {
         ctx.fill();
         ctx.globalAlpha = 1;
 
-        // Label
-        if (isHovered || isConnected) {
-          ctx.font = `${isHovered ? "bold " : ""}11px "JetBrains Mono", monospace`;
+        // Label — always show on small screens, hover-only on desktop
+        const isMobile = width < 640;
+        if (isHovered || isConnected || isMobile) {
+          const fontSize = isMobile ? 8 : 11;
+          ctx.font = `${isHovered ? "bold " : ""}${fontSize}px "JetBrains Mono", monospace`;
           ctx.fillStyle = color;
-          ctx.globalAlpha = isHovered ? 1 : 0.8;
+          ctx.globalAlpha = isHovered ? 1 : isConnected ? 0.8 : isMobile ? 0.5 : 0.8;
           ctx.textAlign = "center";
-          ctx.fillText(node.name, pos.x, pos.y - 14);
+          ctx.fillText(node.name, pos.x, pos.y - (isMobile ? 10 : 14));
           ctx.globalAlpha = 1;
         }
       }
@@ -209,6 +242,8 @@ export function TechStack() {
       cancelAnimationFrame(animFrameRef.current);
       container.removeEventListener("mousemove", handleMouseMove);
       container.removeEventListener("mouseleave", handleMouseLeave);
+      container.removeEventListener("touchmove", handleTouchMove);
+      container.removeEventListener("touchend", handleTouchEnd);
     };
   }, [getNodePosition]);
 
@@ -226,7 +261,7 @@ export function TechStack() {
 
         <motion.div
           ref={containerRef}
-          className="relative hidden md:block h-[500px] md:h-[700px] cursor-none"
+          className="relative h-[400px] sm:h-[500px] md:h-[700px] cursor-none"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -246,18 +281,6 @@ export function TechStack() {
           )}
         </motion.div>
 
-        {/* Mobile fallback — simple grid */}
-        <div className="md:hidden mt-8 grid grid-cols-3 gap-2">
-          {TECH_NODES.map((tech) => (
-            <div
-              key={tech.name}
-              className="px-2 py-1.5 rounded border border-white/10 bg-white/[0.03] font-mono text-xs text-center"
-              style={{ color: categoryColors[tech.category] }}
-            >
-              {tech.name}
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
