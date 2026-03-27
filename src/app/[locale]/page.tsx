@@ -1,27 +1,20 @@
-import { Navbar } from "@/components/navbar";
-import { Hero } from "@/components/hero";
-import { Services } from "@/components/services";
-import { TechStack } from "@/components/tech-stack";
-import { Portfolio } from "@/components/portfolio";
-import { Contact } from "@/components/contact";
-import {
-  Particles,
-  CustomCursor,
-} from "@/components/dynamic-client-components";
+"use client";
+
+import { useTheme } from "@/context/theme-context";
+import { CyberNoirPage } from "@/components/cyber-noir/page";
+import { GlitchTerminalPage } from "@/components/glitch-terminal/page";
+import { BrutalistTechPage } from "@/components/brutalist-tech/page";
 
 export default function Home() {
-  return (
-    <>
-      <CustomCursor />
-      <Particles count={25} />
-      <Navbar />
-      <main>
-        <Hero />
-        <Services />
-        <TechStack />
-        <Portfolio />
-        <Contact />
-      </main>
-    </>
-  );
+  const { theme } = useTheme();
+
+  switch (theme) {
+    case "glitch-terminal":
+      return <GlitchTerminalPage />;
+    case "brutalist-tech":
+      return <BrutalistTechPage />;
+    case "cyber-noir":
+    default:
+      return <CyberNoirPage />;
+  }
 }

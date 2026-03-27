@@ -4,6 +4,7 @@ import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/context/theme-context";
+import { ThemeRebootOverlay } from "@/components/shared/theme-reboot-overlay";
 import "../globals.css";
 
 const syne = Syne({
@@ -58,6 +59,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             {children}
+            <ThemeRebootOverlay />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

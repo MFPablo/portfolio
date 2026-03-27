@@ -32,35 +32,14 @@
   }
 }
 
-/* Theme variables */
-html, html[data-theme="cyber-noir"] {
+/* Default theme variables (cyber-noir) */
+html {
   --theme-bg: #050505;
   --theme-bg-deep: #0a0a1a;
   --theme-primary: #00e5ff;
   --theme-accent: #a855f7;
   --theme-text: #f0f0f0;
   --theme-text-muted: rgba(240, 240, 240, 0.6);
-}
-
-html[data-theme="glitch-terminal"] {
-  --theme-bg: #000000;
-  --theme-bg-deep: #0a0a0a;
-  --theme-primary: #00ff41;
-  --theme-accent: #ff00ff;
-  --theme-text: #00ff41;
-  --theme-text-muted: rgba(0, 255, 65, 0.5);
-}
-
-html[data-theme="brutalist-tech"] {
-  --theme-bg: #ffffff;
-  --theme-bg-deep: #f0f0f0;
-  --theme-primary: #ff0000;
-  --theme-accent: #0000ff;
-  --theme-text: #000000;
-  --theme-text-muted: rgba(0, 0, 0, 0.5);
-}
-
-html {
   scroll-behavior: smooth;
 }
 
@@ -133,33 +112,7 @@ body::before {
   }
 }
 
-/* Glitch Terminal theme effects */
-@keyframes glitch-text {
-  0%, 100% { text-shadow: -2px 0 var(--theme-accent), 2px 0 var(--theme-primary); }
-  25% { text-shadow: 2px 0 var(--theme-accent), -2px 0 var(--theme-primary); }
-  50% { text-shadow: -1px 2px var(--theme-accent), 1px -2px var(--theme-primary); }
-  75% { text-shadow: 1px -1px var(--theme-accent), -1px 1px var(--theme-primary); }
-}
-
-.glitch-text {
-  animation: glitch-text 0.3s ease-in-out infinite alternate;
-}
-
-.scanlines {
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 255, 65, 0.03) 2px,
-    rgba(0, 255, 65, 0.03) 4px
-  );
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Reboot static effect */
+/* Reboot static effect (used by shared overlay) */
 @keyframes reboot-static {
   0% { background-position: 0 0; }
   20% { background-position: -50px 30px; }
@@ -172,53 +125,4 @@ body::before {
 .reboot-static {
   background: url("/noise.svg") repeat;
   animation: reboot-static 0.1s steps(5) infinite;
-}
-
-/* Brutalist Tech theme overrides */
-[data-theme="brutalist-tech"] body {
-  background: #ffffff;
-}
-
-[data-theme="brutalist-tech"] body::before {
-  opacity: 0;
-}
-
-[data-theme="brutalist-tech"] * {
-  border-radius: 0 !important;
-}
-
-[data-theme="brutalist-tech"] .glow-border {
-  border: 3px solid #000000;
-  transition: none;
-}
-
-[data-theme="brutalist-tech"] .glow-border:hover {
-  border-color: #ff0000;
-  box-shadow: none;
-  background-color: rgba(255, 0, 0, 0.05) !important;
-}
-
-[data-theme="brutalist-tech"] .shimmer-text {
-  background: none;
-  -webkit-background-clip: unset;
-  background-clip: unset;
-  -webkit-text-fill-color: #000000;
-  animation: none;
-}
-
-[data-theme="brutalist-tech"] .glow-text {
-  text-shadow: none;
-}
-
-[data-theme="brutalist-tech"] h1,
-[data-theme="brutalist-tech"] h2,
-[data-theme="brutalist-tech"] h3 {
-  font-family: var(--font-anton), sans-serif !important;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-}
-
-[data-theme="brutalist-tech"] ::selection {
-  background: #ff0000;
-  color: #ffffff;
 }
