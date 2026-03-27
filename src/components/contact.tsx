@@ -83,18 +83,6 @@ export function Contact() {
           ))}
         </div>
 
-        <motion.a
-          href="/MANFREDI_PABLO_CV_ES.pdf"
-          download
-          className="inline-block mt-12 px-8 py-3 font-mono text-sm bg-transparent glow-border rounded text-cyber-cyan hover:bg-cyber-cyan/10 transition-colors cursor-none"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          whileHover={{ scale: 1.05 }}
-        >
-          {t("downloadCV")}
-        </motion.a>
       </div>
     </section>
   );

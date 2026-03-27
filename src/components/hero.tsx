@@ -77,15 +77,7 @@ export function Hero() {
           <div className="mt-6 text-xl md:text-2xl">
             <Typewriter texts={roles} />
           </div>
-          <motion.a
-            href="/MANFREDI_PABLO_CV_ES.pdf"
-            download
-            className="inline-block mt-10 px-8 py-3 font-mono text-sm bg-transparent glow-border rounded text-cyber-cyan hover:bg-cyber-cyan/10 transition-colors cursor-none"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            {t("downloadCV")}
-          </motion.a>
+
         </motion.div>
 
         <motion.div

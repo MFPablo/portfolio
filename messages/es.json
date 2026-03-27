@@ -8,8 +8,7 @@
   },
   "hero": {
     "name": "PABLO MANFREDI",
-    "roles": ["Full Stack Developer", "Automation Engineer", "API Architect"],
-    "downloadCV": "Descargar CV"
+    "roles": ["Full Stack Developer", "Automation Engineer", "API Architect"]
   },
   "services": {
     "title": "Servicios",
@@ -38,7 +37,6 @@
   },
   "contact": {
     "title": "Contacto",
-    "subtitle": "Tenés un proyecto en mente? Hablemos.",
-    "downloadCV": "Descargar CV"
+    "subtitle": "Tenés un proyecto en mente? Hablemos."
   }
 }
