@@ -34,11 +34,11 @@ function VinylDisc() {
           ),
           linear-gradient(135deg, #111 0%, #333 50%, #111 100%)
         `,
-        border: "1px solid rgba(255, 107, 157, 0.1)",
+        border: "1px solid rgba(232, 120, 138, 0.15)",
       }}
     >
       {/* Center label */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[25%] aspect-square rounded-full" style={{ background: "linear-gradient(135deg, #FF6B9D, #FF9A5C)" }} />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[25%] aspect-square rounded-full" style={{ background: "linear-gradient(135deg, #E8788A, #F4A261)" }} />
     </div>
   );
 }
@@ -51,7 +51,7 @@ export function Portfolio() {
       <div className="max-w-7xl mx-auto">
         <motion.h2
           className="text-3xl sm:text-4xl md:text-5xl rc-chrome-text mb-8 sm:mb-16"
-          style={{ fontFamily: "var(--font-pacifico), cursive" }}
+          style={{ fontFamily: "var(--font-righteous), sans-serif" }}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -85,7 +85,7 @@ function VinylCard({ project, index }: { project: typeof PROJECTS[number]; index
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="relative overflow-hidden" style={{ border: "2px solid", borderImage: "linear-gradient(135deg, #FF6B9D, #C77DFF) 1" }}>
+      <div className="relative overflow-hidden" style={{ border: "2px solid", borderImage: "linear-gradient(135deg, #E8788A, #B8A9E8) 1" }}>
         {/* Album cover (square crop) */}
         <div className="relative aspect-square overflow-hidden">
           <Image
@@ -107,10 +107,10 @@ function VinylCard({ project, index }: { project: typeof PROJECTS[number]; index
         </div>
 
         {/* Project name */}
-        <div className="p-3 sm:p-4" style={{ backgroundColor: "rgba(26, 10, 46, 0.8)" }}>
+        <div className="p-3 sm:p-4" style={{ backgroundColor: "rgba(245, 230, 240, 0.9)" }}>
           <h3
-            className="text-lg sm:text-xl text-[#FF6B9D]"
-            style={{ fontFamily: "var(--font-pacifico), cursive", textShadow: "0 0 10px rgba(255, 107, 157, 0.4)" }}
+            className="text-lg sm:text-xl text-[#E8788A]"
+            style={{ fontFamily: "var(--font-righteous), sans-serif", textShadow: "0 0 10px rgba(232, 120, 138, 0.3)" }}
           >
             {project.name}
           </h3>

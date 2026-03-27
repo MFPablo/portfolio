@@ -17,8 +17,8 @@ export function Contact() {
     <section id="contact" className="py-16 sm:py-32 px-4 sm:px-6 md:px-16 lg:px-24">
       <div className="max-w-3xl mx-auto text-center">
         <motion.h2
-          className="text-3xl sm:text-4xl md:text-5xl mb-4 rc-neon-pink text-[#FF6B9D]"
-          style={{ fontFamily: "var(--font-pacifico), cursive" }}
+          className="text-3xl sm:text-4xl md:text-5xl mb-4 rc-neon-pink text-[#E8788A]"
+          style={{ fontFamily: "var(--font-righteous), sans-serif" }}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -27,7 +27,7 @@ export function Contact() {
         </motion.h2>
 
         <motion.p
-          className="font-mono text-sm sm:text-base text-[#FFF0F5]/50 mb-10 sm:mb-16"
+          className="font-mono text-sm sm:text-base text-[#2D2B55]/50 mb-10 sm:mb-16"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -44,7 +44,7 @@ export function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               className={`text-2xl sm:text-4xl md:text-5xl cursor-none rc-neon-flicker ${link.neonClass}`}
-              style={{ fontFamily: "var(--font-pacifico), cursive" }}
+              style={{ fontFamily: "var(--font-righteous), sans-serif" }}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

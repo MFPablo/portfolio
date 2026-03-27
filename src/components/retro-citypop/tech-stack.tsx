@@ -30,7 +30,7 @@ export function TechStack() {
       <div className="max-w-7xl mx-auto">
         <motion.h2
           className="text-3xl sm:text-4xl md:text-5xl rc-chrome-text mb-8 sm:mb-16"
-          style={{ fontFamily: "var(--font-pacifico), cursive" }}
+          style={{ fontFamily: "var(--font-righteous), sans-serif" }}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -38,7 +38,7 @@ export function TechStack() {
           {t("title")}
         </motion.h2>
 
-        <div className="relative border-t border-b border-[#FF6B9D]/20 py-8 sm:py-12">
+        <div className="relative border-t border-b border-[#B8A9E8]/30 py-8 sm:py-12">
           {/* Scanlines overlay */}
           <div className="absolute inset-0 rc-scanlines" />
 
@@ -55,8 +55,8 @@ export function TechStack() {
                   viewport={{ once: true }}
                 >
                   <div
-                    className="text-sm mb-4 text-[#FF9A5C]"
-                    style={{ fontFamily: "var(--font-pacifico), cursive" }}
+                    className="text-sm mb-4 text-[#F4A261]"
+                    style={{ fontFamily: "var(--font-righteous), sans-serif" }}
                   >
                     {CATEGORY_LABELS[category]}
                   </div>
@@ -75,7 +75,7 @@ export function TechStack() {
                         >
                           {/* Hover label */}
                           {isHovered && (
-                            <div className="font-mono text-xs text-[#7DF9FF] mb-1 whitespace-nowrap" style={{ textShadow: "0 0 5px rgba(125, 249, 255, 0.5)" }}>
+                            <div className="font-mono text-xs text-[#7EC8B8] mb-1 whitespace-nowrap" style={{ textShadow: "0 0 5px rgba(126, 200, 184, 0.4)" }}>
                               {node.name}
                             </div>
                           )}
@@ -86,11 +86,11 @@ export function TechStack() {
                             style={{
                               height: `${height}%`,
                               background: isHovered
-                                ? "#7DF9FF"
-                                : `linear-gradient(180deg, #C77DFF 0%, #FF9A5C 50%, #FF6B9D 100%)`,
+                                ? "#7EC8B8"
+                                : `linear-gradient(180deg, #B8A9E8 0%, #F4A261 50%, #E8788A 100%)`,
                               boxShadow: isHovered
-                                ? "0 0 10px rgba(125, 249, 255, 0.5)"
-                                : "0 0 5px rgba(255, 107, 157, 0.2)",
+                                ? "0 0 10px rgba(126, 200, 184, 0.4)"
+                                : "0 0 5px rgba(232, 120, 138, 0.15)",
                               animationDelay: `${i * 0.1}s`,
                             }}
                             initial={{ scaleY: 0 }}
@@ -103,7 +103,7 @@ export function TechStack() {
                           <div
                             className="font-mono text-[8px] sm:text-[10px] mt-1 origin-top-left whitespace-nowrap"
                             style={{
-                              color: isHovered ? "#7DF9FF" : "rgba(255, 240, 245, 0.4)",
+                              color: isHovered ? "#7EC8B8" : "rgba(45, 43, 85, 0.4)",
                               transform: "rotate(-45deg)",
                               width: "50px",
                             }}
