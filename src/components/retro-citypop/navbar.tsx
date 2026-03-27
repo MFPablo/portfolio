@@ -37,14 +37,14 @@ export function Navbar() {
           transition={{ duration: 0.3 }}
           className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 sm:px-6 py-3 backdrop-blur-md"
           style={{
-            backgroundColor: "rgba(26, 10, 46, 0.7)",
-            borderBottom: "1px solid rgba(255, 107, 157, 0.2)",
+            backgroundColor: "rgba(245, 230, 240, 0.85)",
+            borderBottom: "1px solid rgba(184, 169, 232, 0.3)",
           }}
         >
           {/* Script signature */}
           <span
-            className="text-lg sm:text-xl text-[#FF6B9D] shrink-0 cursor-none"
-            style={{ fontFamily: "var(--font-pacifico), cursive" }}
+            className="text-lg sm:text-xl text-[#E8788A] shrink-0 cursor-none"
+            style={{ fontFamily: "var(--font-righteous), sans-serif" }}
             onClick={() => scrollTo("hero")}
           >
             Pablo
@@ -55,12 +55,12 @@ export function Navbar() {
               <button
                 key={id}
                 onClick={() => scrollTo(id)}
-                className="font-mono text-xs sm:text-sm text-[#FFF0F5]/60 hover:text-[#FF6B9D] cursor-none whitespace-nowrap transition-colors"
+                className="font-mono text-xs sm:text-sm text-[#2D2B55]/50 hover:text-[#E8788A] cursor-none whitespace-nowrap transition-colors"
                 style={{ textDecorationColor: "transparent" }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.textDecoration = "underline";
-                  e.currentTarget.style.textDecorationColor = "#FF6B9D";
-                  e.currentTarget.style.textShadow = "0 0 8px rgba(255, 107, 157, 0.5)";
+                  e.currentTarget.style.textDecorationColor = "#E8788A";
+                  e.currentTarget.style.textShadow = "0 0 8px rgba(232, 120, 138, 0.5)";
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.textDecoration = "none";
@@ -74,8 +74,8 @@ export function Navbar() {
 
           <button
             onClick={() => router.push(`/${otherLocale}`)}
-            className="font-mono text-xs sm:text-sm text-[#FF6B9D] cursor-none ml-2 shrink-0 hover:text-[#7DF9FF]"
-            style={{ textShadow: "0 0 8px rgba(255, 107, 157, 0.4)" }}
+            className="font-mono text-xs sm:text-sm text-[#E8788A] cursor-none ml-2 shrink-0 hover:text-[#7EC8B8]"
+            style={{ textShadow: "0 0 8px rgba(232, 120, 138, 0.4)" }}
           >
             {otherLocale.toUpperCase()}
           </button>

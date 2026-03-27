@@ -10,7 +10,7 @@ const Terminal3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-full flex items-center justify-center font-mono text-[#FF6B9D] opacity-50 animate-pulse">
+      <div className="w-full h-full flex items-center justify-center font-mono text-[#E8788A] opacity-50 animate-pulse">
         Loading terminal...
       </div>
     ),
@@ -35,13 +35,13 @@ export function Hero() {
           {/* Name with chrome effect */}
           <h1
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl rc-chrome-text leading-tight"
-            style={{ fontFamily: "var(--font-pacifico), cursive" }}
+            style={{ fontFamily: "var(--font-righteous), sans-serif" }}
           >
             {t("name")}
           </h1>
 
           {/* Role with cyan glow */}
-          <div className="mt-4 sm:mt-6 font-mono text-base sm:text-lg md:text-xl text-[#7DF9FF]" style={{ textShadow: "0 0 10px rgba(125, 249, 255, 0.5)" }}>
+          <div className="mt-4 sm:mt-6 font-mono text-base sm:text-lg md:text-xl text-[#7EC8B8]" style={{ textShadow: "0 0 10px rgba(126, 200, 184, 0.4)" }}>
             シティポップ · {roles[0]}
           </div>
         </motion.div>
@@ -54,17 +54,17 @@ export function Hero() {
         >
           <Terminal3D
             colors={{
-              primary: "#FF6B9D",
-              accent: "#C77DFF",
-              screenColor: "#1a0a2e",
-              screenEmissive: "#2a0a3e",
+              primary: "#E8788A",
+              accent: "#B8A9E8",
+              screenColor: "#F5E6F0",
+              screenEmissive: "#E8D5F5",
             }}
           />
         </motion.div>
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[#FF6B9D] text-xl rc-glow-pulse">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[#E8788A] text-xl rc-glow-pulse">
         ▼
       </div>
     </section>

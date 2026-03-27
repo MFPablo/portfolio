@@ -6,7 +6,7 @@ export function RetroSun() {
       <div
         className="w-full h-1/2 rounded-t-full overflow-hidden relative"
         style={{
-          background: "linear-gradient(180deg, #FF9A5C 0%, #FF6B9D 50%, #C77DFF 100%)",
+          background: "linear-gradient(180deg, #F4A261 0%, #E8788A 50%, #B8A9E8 100%)",
         }}
       >
         {/* Horizontal stripe cutouts */}
@@ -17,7 +17,7 @@ export function RetroSun() {
             style={{
               top: `${pos * 100}%`,
               height: `${(i + 1) * 1.5}%`,
-              backgroundColor: "#1a0a2e",
+              backgroundColor: "#F5E6F0",
             }}
           />
         ))}
