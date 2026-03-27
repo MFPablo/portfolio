@@ -1,12 +1,17 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from "react";
 
 export type Theme = "cyber-noir" | "glitch-terminal" | "brutalist-tech";
+
+const THEME_ORDER: Theme[] = ["cyber-noir", "glitch-terminal", "brutalist-tech"];
 
 interface ThemeContextValue {
   theme: Theme;
   setTheme: (theme: Theme) => void;
+  isRebooting: boolean;
+  triggerReboot: (targetTheme: Theme) => void;
+  onRebootComplete: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
@@ -14,10 +19,12 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("cyber-noir");
   const [mounted, setMounted] = useState(false);
+  const [isRebooting, setIsRebooting] = useState(false);
+  const [pendingTheme, setPendingTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
     const stored = localStorage.getItem("portfolio-theme") as Theme | null;
-    if (stored === "cyber-noir" || stored === "glitch-terminal" || stored === "brutalist-tech") {
+    if (stored && THEME_ORDER.includes(stored)) {
       setThemeState(stored);
     }
     setMounted(true);
@@ -30,12 +37,26 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [theme, mounted]);
 
-  const setTheme = (newTheme: Theme) => {
+  const setTheme = useCallback((newTheme: Theme) => {
     setThemeState(newTheme);
-  };
+  }, []);
+
+  const triggerReboot = useCallback((targetTheme: Theme) => {
+    setPendingTheme(targetTheme);
+    // Small delay so the terminal can show its sequence before the overlay
+    setTimeout(() => {
+      setIsRebooting(true);
+      setThemeState(targetTheme);
+    }, 1200);
+  }, []);
+
+  const onRebootComplete = useCallback(() => {
+    setIsRebooting(false);
+    setPendingTheme(null);
+  }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, isRebooting, triggerReboot, onRebootComplete }}>
       {children}
     </ThemeContext.Provider>
   );
@@ -48,3 +69,5 @@ export function useTheme() {
   }
   return context;
 }
+
+export { THEME_ORDER };
