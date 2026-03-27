@@ -1,0 +1,61 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useScrollDirection } from "@/hooks/use-scroll-direction";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
+
+const sections = ["home", "services", "techStack", "portfolio", "contact"] as const;
+const sectionIds = ["hero", "services", "tech-stack", "portfolio", "contact"] as const;
+
+export function Navbar() {
+  const t = useTranslations("nav");
+  const scrollDirection = useScrollDirection();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const currentLocale = pathname.startsWith("/en") ? "en" : "es";
+  const otherLocale = currentLocale === "es" ? "en" : "es";
+
+  const handleLanguageToggle = () => {
+    router.push(`/${otherLocale}`);
+  };
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <AnimatePresence>
+      {scrollDirection === "up" && (
+        <motion.nav
+          initial={{ y: -100 }}
+          animate={{ y: 0 }}
+          exit={{ y: -100 }}
+          transition={{ duration: 0.3 }}
+          className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-6 py-4 backdrop-blur-md bg-cyber-bg/60 border-b border-white/5"
+        >
+          <div className="flex gap-6">
+            {sections.map((section, i) => (
+              <button
+                key={section}
+                onClick={() => scrollTo(sectionIds[i])}
+                className="font-mono text-sm text-cyber-text-muted hover:text-cyber-cyan transition-colors cursor-none"
+              >
+                {t(section)}
+              </button>
+            ))}
+          </div>
+
+          <button
+            onClick={handleLanguageToggle}
+            className="font-mono text-sm px-3 py-1 glow-border rounded text-cyber-cyan cursor-none"
+          >
+            {otherLocale.toUpperCase()}
+          </button>
+        </motion.nav>
+      )}
+    </AnimatePresence>
+  );
+}
