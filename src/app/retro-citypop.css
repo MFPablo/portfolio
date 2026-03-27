@@ -2,7 +2,7 @@
 
 /* Chrome text effect → warm pastel gradient for headings */
 .rc-chrome-text {
-  background: linear-gradient(180deg, #2D2B55 0%, #E8788A 40%, #F4A261 60%, #2D2B55 100%);
+  background: linear-gradient(180deg, #F0E6D8 0%, #E8A0BF 40%, #D4956B 60%, #F0E6D8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -10,15 +10,15 @@
 
 /* Soft glow text */
 .rc-neon-pink {
-  text-shadow: 0 0 7px rgba(232, 120, 138, 0.6), 0 0 20px rgba(232, 120, 138, 0.3), 0 0 40px rgba(232, 120, 138, 0.15);
+  text-shadow: 0 0 7px rgba(232, 160, 191, 0.6), 0 0 20px rgba(232, 160, 191, 0.3), 0 0 40px rgba(232, 160, 191, 0.15);
 }
 
 .rc-neon-cyan {
-  text-shadow: 0 0 7px rgba(126, 200, 184, 0.6), 0 0 20px rgba(126, 200, 184, 0.3), 0 0 40px rgba(126, 200, 184, 0.15);
+  text-shadow: 0 0 7px rgba(122, 172, 179, 0.6), 0 0 20px rgba(122, 172, 179, 0.3), 0 0 40px rgba(122, 172, 179, 0.15);
 }
 
 .rc-neon-violet {
-  text-shadow: 0 0 7px rgba(184, 169, 232, 0.6), 0 0 20px rgba(184, 169, 232, 0.3), 0 0 40px rgba(184, 169, 232, 0.15);
+  text-shadow: 0 0 7px rgba(201, 184, 219, 0.6), 0 0 20px rgba(201, 184, 219, 0.3), 0 0 40px rgba(201, 184, 219, 0.15);
 }
 
 /* Soft flicker on hover */
@@ -57,13 +57,13 @@
 
 /* Soft glow border for cards */
 .rc-glow-border {
-  border: 1px solid rgba(184, 169, 232, 0.3);
+  border: 1px solid rgba(232, 160, 191, 0.2);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .rc-glow-border:hover {
-  border-color: rgba(232, 120, 138, 0.5);
-  box-shadow: 0 0 20px rgba(232, 120, 138, 0.15), 0 0 40px rgba(184, 169, 232, 0.1);
+  border-color: rgba(232, 160, 191, 0.5);
+  box-shadow: 0 0 20px rgba(232, 160, 191, 0.15), 0 0 40px rgba(201, 184, 219, 0.1);
 }
 
 /* Scanlines for equalizer (very subtle on light bg) */
@@ -72,16 +72,16 @@
     0deg,
     transparent,
     transparent 2px,
-    rgba(184, 169, 232, 0.05) 2px,
-    rgba(184, 169, 232, 0.05) 4px
+    rgba(232, 160, 191, 0.03) 2px,
+    rgba(232, 160, 191, 0.03) 4px
   );
   pointer-events: none;
 }
 
 /* Soft glow pulse for scroll indicator */
 @keyframes rc-glow-pulse {
-  0%, 100% { text-shadow: 0 0 5px rgba(232, 120, 138, 0.4), 0 0 10px rgba(232, 120, 138, 0.2); opacity: 0.6; }
-  50% { text-shadow: 0 0 15px rgba(232, 120, 138, 0.5), 0 0 30px rgba(232, 120, 138, 0.25); opacity: 1; }
+  0%, 100% { text-shadow: 0 0 5px rgba(232, 160, 191, 0.4), 0 0 10px rgba(232, 160, 191, 0.2); opacity: 0.6; }
+  50% { text-shadow: 0 0 15px rgba(232, 160, 191, 0.5), 0 0 30px rgba(232, 160, 191, 0.25); opacity: 1; }
 }
 
 .rc-glow-pulse {

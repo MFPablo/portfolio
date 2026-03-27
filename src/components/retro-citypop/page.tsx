@@ -18,8 +18,8 @@ export function RetroCitypopPage() {
     <div
       className="min-h-screen"
       style={{
-        background: "linear-gradient(180deg, #F5E6F0 0%, #E8D5F5 100%)",
-        color: "#2D2B55",
+        background: "linear-gradient(180deg, #0F1A2E 0%, #162035 100%)",
+        color: "#F0E6D8",
       }}
     >
       <CustomCursor />
