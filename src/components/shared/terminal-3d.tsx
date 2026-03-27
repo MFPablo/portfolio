@@ -99,6 +99,7 @@ function Monitor({
   showCursor,
   cursorLineIndex,
   cursorCharOffset,
+  hideFrame,
 }: {
   mouse: { current: { x: number; y: number } };
   colors: TerminalThemeConfig;
@@ -106,6 +107,7 @@ function Monitor({
   showCursor: boolean;
   cursorLineIndex: number;
   cursorCharOffset: number;
+  hideFrame?: boolean;
 }) {
   const groupRef = useRef<THREE.Group>(null);
 
@@ -153,21 +155,25 @@ function Monitor({
   return (
     <Float speed={2} rotationIntensity={0.1} floatIntensity={0.3}>
       <group ref={groupRef}>
-        <RoundedBox args={[3.2, 2.2, 0.15]} radius={0.08} smoothness={4}>
-          <primitive object={frameMaterialRef.current} attach="material" />
-        </RoundedBox>
+        {!hideFrame && (
+          <>
+            <RoundedBox args={[3.2, 2.2, 0.15]} radius={0.08} smoothness={4}>
+              <primitive object={frameMaterialRef.current} attach="material" />
+            </RoundedBox>
 
-        <mesh position={[0, 0, 0.06]}>
-          <planeGeometry args={[2.9, 1.9]} />
-          <primitive object={screenMaterialRef.current} attach="material" />
-        </mesh>
+            <mesh position={[0, 0, 0.06]}>
+              <planeGeometry args={[2.9, 1.9]} />
+              <primitive object={screenMaterialRef.current} attach="material" />
+            </mesh>
 
-        <mesh position={[0, 0, 0.05]}>
-          <planeGeometry args={[3.0, 2.0]} />
-          <meshBasicMaterial color={primary} transparent opacity={0.03} />
-        </mesh>
+            <mesh position={[0, 0, 0.05]}>
+              <planeGeometry args={[3.0, 2.0]} />
+              <meshBasicMaterial color={primary} transparent opacity={0.03} />
+            </mesh>
+          </>
+        )}
 
-        <group position={[0, 0, 0.07]}>
+        <group position={[0, 0, hideFrame ? 0 : 0.07]}>
           <TerminalScreen
             colors={colors}
             lines={lines}
@@ -177,20 +183,24 @@ function Monitor({
           />
         </group>
 
-        <mesh position={[0, -1.3, -0.1]}>
-          <boxGeometry args={[0.3, 0.5, 0.1]} />
-          <primitive object={frameMaterialRef.current} attach="material" />
-        </mesh>
-        <mesh position={[0, -1.55, 0]}>
-          <boxGeometry args={[1, 0.05, 0.5]} />
-          <primitive object={frameMaterialRef.current} attach="material" />
-        </mesh>
+        {!hideFrame && (
+          <>
+            <mesh position={[0, -1.3, -0.1]}>
+              <boxGeometry args={[0.3, 0.5, 0.1]} />
+              <primitive object={frameMaterialRef.current} attach="material" />
+            </mesh>
+            <mesh position={[0, -1.55, 0]}>
+              <boxGeometry args={[1, 0.05, 0.5]} />
+              <primitive object={frameMaterialRef.current} attach="material" />
+            </mesh>
+          </>
+        )}
       </group>
     </Float>
   );
 }
 
-export function Terminal3D({ colors }: { colors: TerminalThemeConfig }) {
+export function Terminal3D({ colors, hideFrame }: { colors: TerminalThemeConfig; hideFrame?: boolean }) {
   const { theme, triggerReboot } = useTheme();
   const mouseRef = useRef({ x: 0, y: 0 });
   const [phase, setPhase] = useState<Phase>("boot");
@@ -332,6 +342,7 @@ export function Terminal3D({ colors }: { colors: TerminalThemeConfig }) {
           showCursor={showCursor}
           cursorLineIndex={cursorLineIndex}
           cursorCharOffset={cursorCharOffset}
+          hideFrame={hideFrame}
         />
       </Canvas>
 
