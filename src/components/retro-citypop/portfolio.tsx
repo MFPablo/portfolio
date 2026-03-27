@@ -34,11 +34,11 @@ function VinylDisc() {
           ),
           linear-gradient(135deg, #111 0%, #333 50%, #111 100%)
         `,
-        border: "1px solid rgba(232, 160, 191, 0.1)",
+        border: "1px solid rgba(212, 131, 107, 0.1)",
       }}
     >
       {/* Center label */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[25%] aspect-square rounded-full" style={{ background: "linear-gradient(135deg, #E8A0BF, #D4956B)" }} />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[25%] aspect-square rounded-full" style={{ background: "linear-gradient(135deg, #D4836B, #E8B87A)" }} />
     </div>
   );
 }
@@ -85,7 +85,7 @@ function VinylCard({ project, index }: { project: typeof PROJECTS[number]; index
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="relative overflow-hidden" style={{ border: "2px solid", borderImage: "linear-gradient(135deg, #E8A0BF, #C9B8DB) 1" }}>
+      <div className="relative overflow-hidden" style={{ border: "2px solid", borderImage: "linear-gradient(135deg, #D4836B, #B5A3C4) 1" }}>
         {/* Album cover (square crop) */}
         <div className="relative aspect-square overflow-hidden">
           <Image
@@ -107,10 +107,10 @@ function VinylCard({ project, index }: { project: typeof PROJECTS[number]; index
         </div>
 
         {/* Project name */}
-        <div className="p-3 sm:p-4" style={{ backgroundColor: "rgba(15, 26, 46, 0.85)" }}>
+        <div className="p-3 sm:p-4" style={{ backgroundColor: "rgba(255, 245, 235, 0.9)" }}>
           <h3
-            className="text-lg sm:text-xl text-[#E8A0BF]"
-            style={{ fontFamily: "var(--font-righteous), sans-serif", textShadow: "0 0 10px rgba(232, 160, 191, 0.3)" }}
+            className="text-lg sm:text-xl text-[#D4836B]"
+            style={{ fontFamily: "var(--font-righteous), sans-serif", textShadow: "0 0 10px rgba(212, 131, 107, 0.3)" }}
           >
             {project.name}
           </h3>
