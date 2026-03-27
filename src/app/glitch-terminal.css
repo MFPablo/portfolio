@@ -1,0 +1,80 @@
+/* Glitch Terminal theme styles */
+
+/* Scanlines overlay */
+.gt-scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 65, 0.03) 2px,
+    rgba(0, 255, 65, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Chromatic aberration / glitch text */
+@keyframes gt-glitch {
+  0%, 100% { text-shadow: -2px 0 #ff00ff, 2px 0 #00ff41; }
+  25% { text-shadow: 2px 0 #ff00ff, -2px 0 #00ff41; }
+  50% { text-shadow: -1px 2px #ff00ff, 1px -2px #00ff41; }
+  75% { text-shadow: 1px -1px #ff00ff, -1px 1px #00ff41; }
+}
+
+.gt-glitch-text {
+  animation: gt-glitch 0.3s ease-in-out infinite alternate;
+}
+
+/* Glitch flicker for navbar border */
+@keyframes gt-border-flicker {
+  0%, 92%, 100% { border-bottom-color: #00ff41; transform: translateX(0); }
+  93% { border-bottom-color: #ff00ff; transform: translateX(-2px); }
+  95% { border-bottom-color: #00ff41; transform: translateX(1px); }
+  97% { border-bottom-color: #ff00ff; transform: translateX(-1px); }
+}
+
+.gt-border-flicker {
+  animation: gt-border-flicker 4s ease-in-out infinite;
+}
+
+/* CRT green tint filter for images */
+.gt-crt-filter {
+  filter: hue-rotate(90deg) brightness(0.8) contrast(1.3) saturate(1.5);
+}
+
+/* Terminal window flicker on hover */
+@keyframes gt-flicker {
+  0%, 100% { opacity: 1; }
+  10% { opacity: 0.85; }
+  20% { opacity: 1; }
+  30% { opacity: 0.9; }
+  50% { opacity: 1; }
+  70% { opacity: 0.88; }
+  80% { opacity: 1; }
+}
+
+.gt-flicker:hover {
+  animation: gt-flicker 0.5s ease-in-out infinite;
+}
+
+/* Progress bar fill animation */
+@keyframes gt-fill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.gt-progress-fill {
+  animation: gt-fill 1.5s ease-out forwards;
+}
+
+/* Blinking text */
+@keyframes gt-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.gt-blink {
+  animation: gt-blink 1s step-end infinite;
+}
