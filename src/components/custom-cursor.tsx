@@ -1,0 +1,83 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+
+export function CustomCursor() {
+  const cursorX = useMotionValue(0);
+  const cursorY = useMotionValue(0);
+  const springX = useSpring(cursorX, { stiffness: 500, damping: 28 });
+  const springY = useSpring(cursorY, { stiffness: 500, damping: 28 });
+  const trailRef = useRef<{ x: number; y: number }[]>([]);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const animFrameRef = useRef<number>(0);
+
+  useEffect(() => {
+    document.body.style.cursor = "none";
+
+    const isTouchDevice = "ontouchstart" in window;
+    if (isTouchDevice) {
+      document.body.style.cursor = "auto";
+      return;
+    }
+
+    const handleMouseMove = (e: MouseEvent) => {
+      cursorX.set(e.clientX);
+      cursorY.set(e.clientY);
+      trailRef.current.push({ x: e.clientX, y: e.clientY });
+      if (trailRef.current.length > 20) trailRef.current.shift();
+    };
+
+    const drawTrail = () => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const trail = trailRef.current;
+      for (let i = 0; i < trail.length; i++) {
+        const alpha = (i / trail.length) * 0.4;
+        const radius = (i / trail.length) * 3;
+        ctx.beginPath();
+        ctx.arc(trail[i].x, trail[i].y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 229, 255, ${alpha})`;
+        ctx.fill();
+      }
+
+      animFrameRef.current = requestAnimationFrame(drawTrail);
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    animFrameRef.current = requestAnimationFrame(drawTrail);
+
+    return () => {
+      document.body.style.cursor = "auto";
+      window.removeEventListener("mousemove", handleMouseMove);
+      cancelAnimationFrame(animFrameRef.current);
+    };
+  }, [cursorX, cursorY]);
+
+  const isTouchDevice = typeof window !== "undefined" && "ontouchstart" in window;
+  if (typeof window !== "undefined" && isTouchDevice) return null;
+
+  return (
+    <>
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none fixed inset-0 z-[100]"
+      />
+      <motion.div
+        className="pointer-events-none fixed z-[101] h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyber-cyan"
+        style={{ left: springX, top: springY }}
+      />
+      <motion.div
+        className="pointer-events-none fixed z-[101] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyber-cyan"
+        style={{ left: cursorX, top: cursorY }}
+      />
+    </>
+  );
+}
