@@ -17,23 +17,33 @@ export function TechStack() {
   const timeRef = useRef(0);
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
 
-  const categoryColors: Record<string, string> = theme === "glitch-terminal"
-    ? {
-        framework: "#00ff41",
-        database: "#ff00ff",
-        devops: "#00ff41",
-        testing: "#ff00ff",
-        monitoring: "#00ff41",
-        ai: "#ff00ff",
-      }
-    : {
-        framework: "#00e5ff",
-        database: "#a855f7",
-        devops: "#4ade80",
-        testing: "#f97316",
-        monitoring: "#ec4899",
-        ai: "#facc15",
-      };
+  const categoryColorMap: Record<string, Record<string, string>> = {
+    "cyber-noir": {
+      framework: "#00e5ff",
+      database: "#a855f7",
+      devops: "#4ade80",
+      testing: "#f97316",
+      monitoring: "#ec4899",
+      ai: "#facc15",
+    },
+    "glitch-terminal": {
+      framework: "#00ff41",
+      database: "#ff00ff",
+      devops: "#00ff41",
+      testing: "#ff00ff",
+      monitoring: "#00ff41",
+      ai: "#ff00ff",
+    },
+    "brutalist-tech": {
+      framework: "#ffffff",
+      database: "#00ffff",
+      devops: "#ffffff",
+      testing: "#00ffff",
+      monitoring: "#ffffff",
+      ai: "#00ffff",
+    },
+  };
+  const categoryColors: Record<string, string> = categoryColorMap[theme];
 
   const getNodePosition = useCallback(
     (node: TechNode, width: number, height: number, time: number, mouseX: number, mouseY: number) => {
@@ -66,27 +76,16 @@ export function TechStack() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const primaryRGB = theme === "glitch-terminal" ? "0, 255, 65" : "0, 229, 255";
-    const primaryHex = theme === "glitch-terminal" ? "#00ff41" : "#00e5ff";
-    const gridAlpha = theme === "glitch-terminal" ? 0.06 : 0.03;
+    const primaryMap = {
+      "cyber-noir": { rgb: "0, 229, 255", hex: "#00e5ff", gridAlpha: 0.03 },
+      "glitch-terminal": { rgb: "0, 255, 65", hex: "#00ff41", gridAlpha: 0.06 },
+      "brutalist-tech": { rgb: "0, 255, 255", hex: "#00ffff", gridAlpha: 0.04 },
+    };
+    const primaryRGB = primaryMap[theme].rgb;
+    const primaryHex = primaryMap[theme].hex;
+    const gridAlpha = primaryMap[theme].gridAlpha;
 
-    const currentCategoryColors: Record<string, string> = theme === "glitch-terminal"
-      ? {
-          framework: "#00ff41",
-          database: "#ff00ff",
-          devops: "#00ff41",
-          testing: "#ff00ff",
-          monitoring: "#00ff41",
-          ai: "#ff00ff",
-        }
-      : {
-          framework: "#00e5ff",
-          database: "#a855f7",
-          devops: "#4ade80",
-          testing: "#f97316",
-          monitoring: "#ec4899",
-          ai: "#facc15",
-        };
+    const currentCategoryColors: Record<string, string> = categoryColorMap[theme];
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = container.getBoundingClientRect();

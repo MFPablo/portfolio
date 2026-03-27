@@ -38,6 +38,38 @@ function MatrixChar({ index }: { index: number }) {
   );
 }
 
+function BrutalistParticle({ index }: { index: number }) {
+  const hash = (index * 2654435761) >>> 0;
+  const isLine = (hash % 2) === 0;
+  const y = ((hash * 7) % 100);
+  const duration = ((hash * 13) % 6) + 3;
+  const delay = ((hash * 17) % 8);
+  const isCyan = (hash % 3) === 0;
+
+  return (
+    <motion.div
+      className="absolute"
+      style={{
+        top: `${y}%`,
+        width: isLine ? `${(hash % 30) + 10}px` : '4px',
+        height: isLine ? '1px' : '4px',
+        backgroundColor: isCyan ? '#00ffff' : 'rgba(255, 255, 255, 0.3)',
+      }}
+      initial={{ x: "-10vw", opacity: 0 }}
+      animate={{
+        x: "110vw",
+        opacity: [0, 0.6, 0.6, 0],
+      }}
+      transition={{
+        duration,
+        delay,
+        repeat: Infinity,
+        ease: "linear",
+      }}
+    />
+  );
+}
+
 function Particle({ index }: { index: number }) {
   // Deterministic pseudo-random from index
   const hash = (index * 2654435761) >>> 0;
@@ -79,6 +111,8 @@ export function Particles({ count = 30 }: { count?: number }) {
   const elements = Array.from({ length: count }, (_, i) =>
     theme === "glitch-terminal" ? (
       <MatrixChar key={i} index={i} />
+    ) : theme === "brutalist-tech" ? (
+      <BrutalistParticle key={i} index={i} />
     ) : (
       <Particle key={i} index={i} />
     )

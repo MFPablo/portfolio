@@ -53,7 +53,7 @@ export function CustomCursor() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // Only draw trail for cyber-noir theme
-      if (themeRef.current !== "glitch-terminal") {
+      if (themeRef.current === "cyber-noir") {
         const trail = trailRef.current;
         const primaryRGB = "0, 229, 255";
         for (let i = 0; i < trail.length; i++) {
@@ -93,6 +93,39 @@ export function CustomCursor() {
             top: cursorY,
             backgroundColor: 'var(--theme-primary)',
             opacity: 0.8,
+          }}
+        />
+      </>
+    );
+  }
+
+  if (theme === "brutalist-tech") {
+    return (
+      <>
+        <canvas
+          ref={canvasRef}
+          className="pointer-events-none fixed inset-0 z-[100]"
+        />
+        {/* Horizontal line */}
+        <motion.div
+          className="pointer-events-none fixed z-[101] -translate-x-1/2 -translate-y-1/2"
+          style={{
+            left: cursorX,
+            top: cursorY,
+            width: "20px",
+            height: "1px",
+            backgroundColor: "#ffffff",
+          }}
+        />
+        {/* Vertical line */}
+        <motion.div
+          className="pointer-events-none fixed z-[101] -translate-x-1/2 -translate-y-1/2"
+          style={{
+            left: cursorX,
+            top: cursorY,
+            width: "1px",
+            height: "20px",
+            backgroundColor: "#ffffff",
           }}
         />
       </>

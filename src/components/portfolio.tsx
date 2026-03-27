@@ -45,8 +45,12 @@ function TerminalCard({
   const [isHovered, setIsHovered] = useState(false);
   const { theme } = useTheme();
 
-  const primary = theme === "glitch-terminal" ? "#00ff41" : "#00e5ff";
-  const bgDeep = theme === "glitch-terminal" ? "#0a0a0a" : "#0a0a1a";
+  const themeColors = {
+    "cyber-noir": { primary: "#00e5ff", bgDeep: "#0a0a1a" },
+    "glitch-terminal": { primary: "#00ff41", bgDeep: "#0a0a0a" },
+    "brutalist-tech": { primary: "#00ffff", bgDeep: "#000000" },
+  };
+  const { primary, bgDeep } = themeColors[theme];
 
   return (
     <motion.a
