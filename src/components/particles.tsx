@@ -44,7 +44,7 @@ function BrutalistParticle({ index }: { index: number }) {
   const y = ((hash * 7) % 100);
   const duration = ((hash * 13) % 6) + 3;
   const delay = ((hash * 17) % 8);
-  const isCyan = (hash % 3) === 0;
+  const isRed = (hash % 3) === 0;
 
   return (
     <motion.div
@@ -52,8 +52,8 @@ function BrutalistParticle({ index }: { index: number }) {
       style={{
         top: `${y}%`,
         width: isLine ? `${(hash % 30) + 10}px` : '4px',
-        height: isLine ? '1px' : '4px',
-        backgroundColor: isCyan ? '#00ffff' : 'rgba(255, 255, 255, 0.3)',
+        height: isLine ? '2px' : '4px',
+        backgroundColor: isRed ? '#ff0000' : 'rgba(0, 0, 0, 0.15)',
       }}
       initial={{ x: "-10vw", opacity: 0 }}
       animate={{

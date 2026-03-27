@@ -13,7 +13,7 @@ type Phase = "boot" | "ready" | "reboot";
 const THEME_COLORS: Record<Theme, { primary: string; accent: string; screenColor: string; screenEmissive: string }> = {
   "cyber-noir": { primary: "#00e5ff", accent: "#a855f7", screenColor: "#0a0a1a", screenEmissive: "#001a22" },
   "glitch-terminal": { primary: "#00ff41", accent: "#ff00ff", screenColor: "#0a0a0a", screenEmissive: "#001a00" },
-  "brutalist-tech": { primary: "#00ffff", accent: "#ff0000", screenColor: "#000000", screenEmissive: "#001a1a" },
+  "brutalist-tech": { primary: "#ff0000", accent: "#0000ff", screenColor: "#1a1a1a", screenEmissive: "#1a0000" },
 };
 
 /** Blinking block cursor rendered in 3D */

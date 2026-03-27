@@ -48,7 +48,7 @@ function TerminalCard({
   const themeColors = {
     "cyber-noir": { primary: "#00e5ff", bgDeep: "#0a0a1a" },
     "glitch-terminal": { primary: "#00ff41", bgDeep: "#0a0a0a" },
-    "brutalist-tech": { primary: "#00ffff", bgDeep: "#000000" },
+    "brutalist-tech": { primary: "#ff0000", bgDeep: "#f0f0f0" },
   };
   const { primary, bgDeep } = themeColors[theme];
 
@@ -66,8 +66,11 @@ function TerminalCard({
       onMouseLeave={() => setIsHovered(false)}
     >
       <motion.div
-        className="rounded-lg overflow-hidden border border-white/10 backdrop-blur-sm transition-all duration-500"
-        style={{ backgroundColor: `color-mix(in srgb, ${bgDeep} 80%, transparent)` }}
+        className="rounded-lg overflow-hidden backdrop-blur-sm transition-all duration-500"
+        style={{
+          backgroundColor: `color-mix(in srgb, ${bgDeep} 80%, transparent)`,
+          border: `1px solid color-mix(in srgb, var(--theme-text) 10%, transparent)`,
+        }}
         whileHover={{
           y: -8,
           boxShadow: `0 0 20px ${primary}33, 0 0 40px ${primary}1a, 0 20px 40px rgba(0, 0, 0, 0.5)`,
@@ -75,7 +78,7 @@ function TerminalCard({
         }}
       >
         {/* Terminal title bar */}
-        <div className="flex items-center gap-2 px-4 py-2.5 bg-white/[0.03] border-b border-white/5">
+        <div className="flex items-center gap-2 px-4 py-2.5" style={{ backgroundColor: 'color-mix(in srgb, var(--theme-text) 3%, transparent)', borderBottom: '1px solid color-mix(in srgb, var(--theme-text) 5%, transparent)' }}>
           {/* Traffic light dots */}
           <div className="flex gap-1.5">
             <div className="w-3 h-3 rounded-full bg-[#ff5f57] opacity-80 group-hover:opacity-100 transition-opacity" />
@@ -84,7 +87,7 @@ function TerminalCard({
           </div>
 
           {/* URL bar */}
-          <div className="flex-1 ml-3 px-3 py-1 rounded bg-white/[0.03] border border-white/5">
+          <div className="flex-1 ml-3 px-3 py-1 rounded" style={{ backgroundColor: 'color-mix(in srgb, var(--theme-text) 3%, transparent)', border: '1px solid color-mix(in srgb, var(--theme-text) 5%, transparent)' }}>
             <TypewriterURL url={url} isHovered={isHovered} />
           </div>
         </div>

@@ -35,12 +35,12 @@ export function TechStack() {
       ai: "#ff00ff",
     },
     "brutalist-tech": {
-      framework: "#ffffff",
-      database: "#00ffff",
-      devops: "#ffffff",
-      testing: "#00ffff",
-      monitoring: "#ffffff",
-      ai: "#00ffff",
+      framework: "#000000",
+      database: "#ff0000",
+      devops: "#000000",
+      testing: "#ff0000",
+      monitoring: "#000000",
+      ai: "#ff0000",
     },
   };
   const categoryColors: Record<string, string> = categoryColorMap[theme];
@@ -79,7 +79,7 @@ export function TechStack() {
     const primaryMap = {
       "cyber-noir": { rgb: "0, 229, 255", hex: "#00e5ff", gridAlpha: 0.03 },
       "glitch-terminal": { rgb: "0, 255, 65", hex: "#00ff41", gridAlpha: 0.06 },
-      "brutalist-tech": { rgb: "0, 255, 255", hex: "#00ffff", gridAlpha: 0.04 },
+      "brutalist-tech": { rgb: "255, 0, 0", hex: "#ff0000", gridAlpha: 0.06 },
     };
     const primaryRGB = primaryMap[theme].rgb;
     const primaryHex = primaryMap[theme].hex;
@@ -209,7 +209,9 @@ export function TechStack() {
           ctx.shadowColor = primaryHex;
           ctx.shadowBlur = 10;
         } else {
-          ctx.strokeStyle = `rgba(255, 255, 255, ${0.04 + pulse * 0.02})`;
+          ctx.strokeStyle = theme === "brutalist-tech"
+            ? `rgba(0, 0, 0, ${0.06 + pulse * 0.03})`
+            : `rgba(255, 255, 255, ${0.04 + pulse * 0.02})`;
           ctx.lineWidth = 1;
           ctx.shadowBlur = 0;
         }
@@ -308,8 +310,9 @@ export function TechStack() {
           {/* Hovered node tooltip */}
           {hoveredNode && (
             <div
-              className="absolute top-4 right-4 px-4 py-2 bg-black/60 backdrop-blur-sm rounded font-mono text-sm"
+              className="absolute top-4 right-4 px-4 py-2 backdrop-blur-sm rounded font-mono text-sm"
               style={{
+                backgroundColor: 'color-mix(in srgb, var(--theme-bg) 60%, transparent)',
                 color: 'var(--theme-primary)',
                 borderWidth: 1,
                 borderStyle: 'solid',

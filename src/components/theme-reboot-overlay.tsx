@@ -11,7 +11,7 @@ interface RebootOverlayProps {
 
 export function ThemeRebootOverlay({ isRebooting, onComplete }: RebootOverlayProps) {
   const { theme } = useTheme();
-  const flashColors = { "cyber-noir": "#00e5ff", "glitch-terminal": "#00ff41", "brutalist-tech": "#00ffff" };
+  const flashColors = { "cyber-noir": "#00e5ff", "glitch-terminal": "#00ff41", "brutalist-tech": "#ff0000" };
   const flashColor = flashColors[theme];
 
   useEffect(() => {

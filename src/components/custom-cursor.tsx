@@ -113,8 +113,8 @@ export function CustomCursor() {
             left: cursorX,
             top: cursorY,
             width: "20px",
-            height: "1px",
-            backgroundColor: "#ffffff",
+            height: "2px",
+            backgroundColor: "#000000",
           }}
         />
         {/* Vertical line */}
@@ -123,9 +123,9 @@ export function CustomCursor() {
           style={{
             left: cursorX,
             top: cursorY,
-            width: "1px",
+            width: "2px",
             height: "20px",
-            backgroundColor: "#ffffff",
+            backgroundColor: "#000000",
           }}
         />
       </>

@@ -34,8 +34,11 @@ export function Navbar() {
           animate={{ y: 0 }}
           exit={{ y: -100 }}
           transition={{ duration: 0.3 }}
-          className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 backdrop-blur-md border-b border-white/5"
-          style={{ backgroundColor: 'color-mix(in srgb, var(--theme-bg) 60%, transparent)' }}
+          className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 backdrop-blur-md"
+          style={{
+            backgroundColor: 'color-mix(in srgb, var(--theme-bg) 60%, transparent)',
+            borderBottom: '1px solid color-mix(in srgb, var(--theme-text) 8%, transparent)',
+          }}
         >
           <div className="flex gap-3 sm:gap-6 overflow-x-auto scrollbar-hide">
             {sections.map((section, i) => (
