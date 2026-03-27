@@ -32,13 +32,32 @@
   }
 }
 
+/* Theme variables */
+html, html[data-theme="cyber-noir"] {
+  --theme-bg: #050505;
+  --theme-bg-deep: #0a0a1a;
+  --theme-primary: #00e5ff;
+  --theme-accent: #a855f7;
+  --theme-text: #f0f0f0;
+  --theme-text-muted: rgba(240, 240, 240, 0.6);
+}
+
+html[data-theme="glitch-terminal"] {
+  --theme-bg: #000000;
+  --theme-bg-deep: #0a0a0a;
+  --theme-primary: #00ff41;
+  --theme-accent: #ff00ff;
+  --theme-text: #00ff41;
+  --theme-text-muted: rgba(0, 255, 65, 0.5);
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: linear-gradient(180deg, #050505 0%, #0a0a1a 100%);
-  color: #f0f0f0;
+  background: linear-gradient(180deg, var(--theme-bg) 0%, var(--theme-bg-deep) 100%);
+  color: var(--theme-text);
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -55,23 +74,23 @@ body::before {
 
 .glow-border {
   position: relative;
-  border: 1px solid rgba(0, 229, 255, 0.2);
+  border: 1px solid color-mix(in srgb, var(--theme-primary) 20%, transparent);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .glow-border:hover {
-  border-color: rgba(0, 229, 255, 0.6);
-  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3), 0 0 30px rgba(0, 229, 255, 0.1);
+  border-color: color-mix(in srgb, var(--theme-primary) 60%, transparent);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--theme-primary) 30%, transparent), 0 0 30px color-mix(in srgb, var(--theme-primary) 10%, transparent);
 }
 
 .shimmer-text {
   background: linear-gradient(
     90deg,
-    #f0f0f0 0%,
-    #00e5ff 25%,
-    #f0f0f0 50%,
-    #a855f7 75%,
-    #f0f0f0 100%
+    var(--theme-text) 0%,
+    var(--theme-primary) 25%,
+    var(--theme-text) 50%,
+    var(--theme-accent) 75%,
+    var(--theme-text) 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -81,12 +100,12 @@ body::before {
 }
 
 .glow-text {
-  text-shadow: 0 0 10px rgba(0, 229, 255, 0.5), 0 0 20px rgba(0, 229, 255, 0.2);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--theme-primary) 50%, transparent), 0 0 20px color-mix(in srgb, var(--theme-primary) 20%, transparent);
 }
 
 ::selection {
-  background: rgba(0, 229, 255, 0.3);
-  color: #f0f0f0;
+  background: color-mix(in srgb, var(--theme-primary) 30%, transparent);
+  color: var(--theme-text);
 }
 
 /* Hide scrollbar for nav overflow */
@@ -103,4 +122,30 @@ body::before {
   * {
     cursor: auto !important;
   }
+}
+
+/* Glitch Terminal theme effects */
+@keyframes glitch-text {
+  0%, 100% { text-shadow: -2px 0 var(--theme-accent), 2px 0 var(--theme-primary); }
+  25% { text-shadow: 2px 0 var(--theme-accent), -2px 0 var(--theme-primary); }
+  50% { text-shadow: -1px 2px var(--theme-accent), 1px -2px var(--theme-primary); }
+  75% { text-shadow: 1px -1px var(--theme-accent), -1px 1px var(--theme-primary); }
+}
+
+.glitch-text {
+  animation: glitch-text 0.3s ease-in-out infinite alternate;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 65, 0.03) 2px,
+    rgba(0, 255, 65, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 2;
 }
