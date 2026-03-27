@@ -38,10 +38,10 @@ export function Services() {
   const t = useTranslations("services");
 
   return (
-    <section id="services" className="py-32 px-6 md:px-16 lg:px-24">
+    <section id="services" className="py-16 sm:py-32 px-4 sm:px-6 md:px-16 lg:px-24">
       <div className="max-w-7xl mx-auto">
         <motion.h2
-          className="font-display text-4xl md:text-5xl font-bold glow-text mb-16"
+          className="font-display text-3xl sm:text-4xl md:text-5xl font-bold glow-text mb-8 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -53,7 +53,7 @@ export function Services() {
           {SERVICES.map((service, i) => (
             <motion.div
               key={service.key}
-              className="glow-border rounded-lg p-8 bg-white/[0.02] backdrop-blur-sm cursor-none"
+              className="glow-border rounded-lg p-5 sm:p-8 bg-white/[0.02] backdrop-blur-sm cursor-none"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

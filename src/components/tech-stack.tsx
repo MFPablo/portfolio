@@ -213,10 +213,10 @@ export function TechStack() {
   }, [getNodePosition]);
 
   return (
-    <section id="tech-stack" className="py-32 px-6 md:px-16 lg:px-24">
+    <section id="tech-stack" className="py-16 sm:py-32 px-4 sm:px-6 md:px-16 lg:px-24">
       <div className="max-w-7xl mx-auto">
         <motion.h2
-          className="font-display text-4xl md:text-5xl font-bold glow-text mb-16"
+          className="font-display text-3xl sm:text-4xl md:text-5xl font-bold glow-text mb-8 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -226,7 +226,7 @@ export function TechStack() {
 
         <motion.div
           ref={containerRef}
-          className="relative h-[500px] md:h-[700px] cursor-none"
+          className="relative hidden md:block h-[500px] md:h-[700px] cursor-none"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}

@@ -1,9 +1,15 @@
-import { Space_Grotesk, JetBrains_Mono, Inter } from "next/font/google";
+import { Syne, Space_Grotesk, JetBrains_Mono, Inter } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
+
+const syne = Syne({
+  subsets: ["latin"],
+  variable: "--font-syne",
+  display: "swap",
+});
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -39,7 +45,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${inter.variable}`}>
+    <html lang={locale} className={`${syne.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${inter.variable}`}>
       <body className="font-body antialiased">
         <NextIntlClientProvider messages={messages}>
           {children}

@@ -127,10 +127,10 @@ export function Portfolio() {
   const t = useTranslations("portfolio");
 
   return (
-    <section id="portfolio" className="py-32 px-6 md:px-16 lg:px-24">
+    <section id="portfolio" className="py-16 sm:py-32 px-4 sm:px-6 md:px-16 lg:px-24">
       <div className="max-w-7xl mx-auto">
         <motion.h2
-          className="font-display text-4xl md:text-5xl font-bold glow-text mb-16"
+          className="font-display text-3xl sm:text-4xl md:text-5xl font-bold glow-text mb-8 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -138,7 +138,7 @@ export function Portfolio() {
           {t("title")}
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {PROJECTS.map((project, i) => (
             <TerminalCard
               key={project.name}

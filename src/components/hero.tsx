@@ -9,7 +9,7 @@ import dynamic from "next/dynamic";
 const Terminal3D = dynamic(() => import("./terminal-3d").then((m) => m.Terminal3D), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[400px] flex items-center justify-center">
+    <div className="w-full h-[250px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
       <div className="font-mono text-cyber-cyan/50 animate-pulse">
         Loading terminal...
       </div>
@@ -63,18 +63,18 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center px-6 md:px-16 lg:px-24"
+      className="relative min-h-screen flex items-center px-4 sm:px-6 md:px-16 lg:px-24 pt-20 sm:pt-0"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center w-full max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold shimmer-text leading-tight">
+          <h1 className="font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black shimmer-text leading-tight tracking-tight">
             {t("name")}
           </h1>
-          <div className="mt-6 text-xl md:text-2xl">
+          <div className="mt-4 sm:mt-6 text-lg sm:text-xl md:text-2xl">
             <Typewriter texts={roles} />
           </div>
 
@@ -84,7 +84,7 @@ export function Hero() {
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="h-[400px] md:h-[500px]"
+          className="h-[250px] sm:h-[350px] md:h-[500px]"
         >
           <Terminal3D />
         </motion.div>

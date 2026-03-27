@@ -42,10 +42,10 @@ export function Contact() {
   const t = useTranslations("contact");
 
   return (
-    <section id="contact" className="py-32 px-6 md:px-16 lg:px-24">
+    <section id="contact" className="py-16 sm:py-32 px-4 sm:px-6 md:px-16 lg:px-24">
       <div className="max-w-7xl mx-auto text-center">
         <motion.h2
-          className="font-display text-4xl md:text-5xl font-bold glow-text mb-6"
+          className="font-display text-3xl sm:text-4xl md:text-5xl font-bold glow-text mb-6"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -54,7 +54,7 @@ export function Contact() {
         </motion.h2>
 
         <motion.p
-          className="text-cyber-text-muted text-lg mb-16 font-mono"
+          className="text-cyber-text-muted text-base sm:text-lg mb-10 sm:mb-16 font-mono"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -70,7 +70,7 @@ export function Contact() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 px-6 py-4 glow-border rounded-lg bg-white/[0.02] text-cyber-cyan font-mono text-sm hover:bg-cyber-cyan/10 transition-colors cursor-none"
+              className="flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 glow-border rounded-lg bg-white/[0.02] text-cyber-cyan font-mono text-xs sm:text-sm hover:bg-cyber-cyan/10 transition-colors cursor-none w-full sm:w-auto justify-center sm:justify-start"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
