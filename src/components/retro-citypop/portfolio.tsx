@@ -6,39 +6,20 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { PROJECTS } from "@/lib/constants";
 
-function VinylDisc() {
+function MarqueeLights({ color }: { color: string }) {
   return (
-    <div
-      className="absolute top-1/2 -translate-y-1/2 right-0 w-[80%] aspect-square rounded-full"
-      style={{
-        background: `
-          radial-gradient(circle at 50% 50%,
-            #1a1a1a 20%,
-            transparent 20.5%,
-            transparent 23%,
-            #222 23.5%,
-            #222 24%,
-            transparent 24.5%,
-            transparent 30%,
-            #1a1a1a 30.5%,
-            #1a1a1a 31%,
-            transparent 31.5%,
-            transparent 40%,
-            #222 40.5%,
-            #222 41%,
-            transparent 41.5%,
-            transparent 55%,
-            #1a1a1a 55.5%,
-            #1a1a1a 56%,
-            transparent 56.5%
-          ),
-          linear-gradient(135deg, #111 0%, #333 50%, #111 100%)
-        `,
-        border: "1px solid rgba(212, 131, 107, 0.1)",
-      }}
-    >
-      {/* Center label */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[25%] aspect-square rounded-full" style={{ background: "linear-gradient(135deg, #D4836B, #E8B87A)" }} />
+    <div className="flex gap-[6px] px-2">
+      {Array.from({ length: 8 }, (_, i) => (
+        <div
+          key={i}
+          className="w-[4px] h-[4px] rounded-full"
+          style={{
+            backgroundColor: color,
+            boxShadow: `0 0 4px ${color}`,
+            opacity: 0.6 + (i % 3) * 0.15,
+          }}
+        />
+      ))}
     </div>
   );
 }
@@ -61,7 +42,7 @@ export function Portfolio() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {PROJECTS.map((project, i) => (
-            <VinylCard key={project.name} project={project} index={i} />
+            <CinemaCard key={project.name} project={project} index={i} />
           ))}
         </div>
       </div>
@@ -69,8 +50,10 @@ export function Portfolio() {
   );
 }
 
-function VinylCard({ project, index }: { project: typeof PROJECTS[number]; index: number }) {
+function CinemaCard({ project, index }: { project: typeof PROJECTS[number]; index: number }) {
   const [isHovered, setIsHovered] = useState(false);
+  const neonColors = ["#FF6B9D", "#7DF9FF", "#C77DFF", "#E8C55A", "#FF6B9D", "#7DF9FF"];
+  const neon = neonColors[index % neonColors.length];
 
   return (
     <motion.a
@@ -85,35 +68,48 @@ function VinylCard({ project, index }: { project: typeof PROJECTS[number]; index
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="relative overflow-hidden" style={{ border: "2px solid", borderImage: "linear-gradient(135deg, #D4836B, #B5A3C4) 1" }}>
-        {/* Album cover (square crop) */}
-        <div className="relative aspect-square overflow-hidden">
+      {/* Building frame */}
+      <div
+        className="rounded-sm overflow-hidden transition-all duration-300"
+        style={{
+          backgroundColor: "#1A1028",
+          border: `1px solid ${isHovered ? neon : "rgba(45, 27, 61, 0.6)"}`,
+          boxShadow: isHovered
+            ? `0 0 20px ${neon}40, 0 0 40px ${neon}20`
+            : "0 0 10px rgba(0, 0, 0, 0.3)",
+        }}
+      >
+        {/* Marquee header */}
+        <div
+          className="py-2 px-3 flex items-center justify-between"
+          style={{ backgroundColor: "#2D1B3D" }}
+        >
+          <MarqueeLights color={neon} />
+          <h3
+            className="text-sm sm:text-base font-bold text-center flex-1 truncate px-2"
+            style={{
+              fontFamily: "var(--font-righteous), sans-serif",
+              color: neon,
+              textShadow: `0 0 8px ${neon}80`,
+            }}
+          >
+            {project.name}
+          </h3>
+          <MarqueeLights color={neon} />
+        </div>
+
+        {/* Project screen */}
+        <div className="relative aspect-[16/10] overflow-hidden">
           <Image
             src={project.image}
             alt={project.name}
             fill
             className="object-cover object-top transition-transform duration-500"
-            style={{ transform: isHovered ? "rotate(2deg) scale(1.05)" : "none" }}
+            style={{ transform: isHovered ? "scale(1.05)" : "none" }}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
-
-          {/* Vinyl disc sliding out on hover */}
-          <div
-            className="absolute inset-0 transition-transform duration-500"
-            style={{ transform: isHovered ? "translateX(20%)" : "translateX(100%)" }}
-          >
-            <VinylDisc />
-          </div>
-        </div>
-
-        {/* Project name */}
-        <div className="p-3 sm:p-4" style={{ backgroundColor: "rgba(255, 245, 235, 0.9)" }}>
-          <h3
-            className="text-lg sm:text-xl text-[#D4836B]"
-            style={{ fontFamily: "var(--font-righteous), sans-serif", textShadow: "0 0 10px rgba(212, 131, 107, 0.3)" }}
-          >
-            {project.name}
-          </h3>
+          {/* CRT overlay */}
+          <div className="absolute inset-0 rc-scanlines opacity-30" />
         </div>
       </div>
     </motion.a>
