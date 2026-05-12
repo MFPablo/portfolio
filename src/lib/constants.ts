@@ -2,32 +2,32 @@ export const PROJECTS = [
   {
     name: "Giuliana Covello",
     url: "https://giulianacovello.com.ar",
-    image: "/projects/giulianacovello.png",
+    image: "portfolio/projects/giulianacovello",
   },
   {
     name: "TEDI",
     url: "https://tedi.com.ar/home",
-    image: "/projects/tedi.png",
+    image: "portfolio/projects/tedi",
   },
   {
     name: "Move the Chain",
     url: "https://movethechain.com",
-    image: "/projects/movethechain.png",
+    image: "portfolio/projects/movethechain",
   },
   {
     name: "FAHSE\u00B3",
-    url: "https://www.fahse3.com.ar",
-    image: "/projects/fahse3.png",
+    url: "https://fahse3.com.ar",
+    image: "portfolio/projects/fahse3",
   },
   {
     name: "Mindora",
     url: "https://mindora.com.ar",
-    image: "/projects/mindora.png",
+    image: "portfolio/projects/mindora",
   },
   {
     name: "Magallanes GD",
-    url: "https://magallanesgd.vercel.app",
-    image: "/projects/magallanes.png",
+    url: "https://magallanesestudio.com.ar",
+    image: "portfolio/projects/magallanes",
   },
 ] as const;
 

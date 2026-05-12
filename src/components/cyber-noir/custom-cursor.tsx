@@ -28,6 +28,15 @@ export function CustomCursor() {
       if (trailRef.current.length > 20) trailRef.current.shift();
     };
 
+    const resizeCanvas = () => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
     const drawTrail = () => {
       const canvas = canvasRef.current;
       if (!canvas) {
@@ -40,8 +49,6 @@ export function CustomCursor() {
         return;
       }
 
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const trail = trailRef.current;
@@ -64,6 +71,7 @@ export function CustomCursor() {
     return () => {
       document.body.style.cursor = "auto";
       window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("resize", resizeCanvas);
       cancelAnimationFrame(animFrameRef.current);
     };
   }, [cursorX, cursorY]);

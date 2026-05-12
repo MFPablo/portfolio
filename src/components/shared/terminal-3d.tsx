@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect, useCallback } from "react";
+import { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { RoundedBox, Text, Float } from "@react-three/drei";
 import * as THREE from "three";
@@ -9,11 +9,33 @@ import { useTheme, THEME_ORDER } from "@/context/theme-context";
 
 type Phase = "boot" | "ready" | "reboot";
 
+function buildRoundedRect(width: number, height: number, radius: number): THREE.Shape {
+  const w = width / 2;
+  const h = height / 2;
+  const r = Math.min(radius, Math.min(w, h));
+  const s = new THREE.Shape();
+  s.moveTo(-w + r, -h);
+  s.lineTo(w - r, -h);
+  s.quadraticCurveTo(w, -h, w, -h + r);
+  s.lineTo(w, h - r);
+  s.quadraticCurveTo(w, h, w - r, h);
+  s.lineTo(-w + r, h);
+  s.quadraticCurveTo(-w, h, -w, h - r);
+  s.lineTo(-w, -h + r);
+  s.quadraticCurveTo(-w, -h, -w + r, -h);
+  return s;
+}
+
 export interface TerminalThemeConfig {
   primary: string;
   accent: string;
   screenColor: string;
   screenEmissive: string;
+  frameColor?: string;
+  bezelEmissive?: string;
+  bezelEmissiveIntensity?: number;
+  haloOpacity?: number;
+  screenEmissiveIntensity?: number;
 }
 
 function BlinkingCursor({
@@ -56,14 +78,21 @@ function TerminalScreen({
 }) {
   const { primary } = colors;
 
+  const LINE_HEIGHT = 0.14;
+  const FONT_SIZE = 0.078;
+  const START_X = -1.32;
+  const START_Y = 0.78;
+  const MAX_WIDTH = 2.5;
+  const CHAR_ADVANCE = 0.047;
+
   return (
     <group>
       {lines.map((line, i) => (
         <Text
           key={`${i}-${line}`}
-          position={[-1.35, 0.7 - i * 0.18, 0.52]}
-          fontSize={0.09}
-          maxWidth={2.6}
+          position={[START_X, START_Y - i * LINE_HEIGHT, 0.52]}
+          fontSize={FONT_SIZE}
+          maxWidth={MAX_WIDTH}
           anchorX="left"
           anchorY="top"
           font="/fonts/JetBrainsMono-Regular.ttf"
@@ -83,8 +112,8 @@ function TerminalScreen({
 
       {showCursor && (
         <BlinkingCursor
-          x={-1.35 + cursorCharOffset * 0.054}
-          y={0.7 - cursorLineIndex * 0.18 - 0.04}
+          x={START_X + cursorCharOffset * CHAR_ADVANCE}
+          y={START_Y - cursorLineIndex * LINE_HEIGHT - FONT_SIZE / 2}
           color={primary}
         />
       )}
@@ -121,54 +150,79 @@ function Monitor({
       (targetRotX - groupRef.current.rotation.x) * 0.05;
   });
 
-  const { primary, screenColor, screenEmissive } = colors;
+  const {
+    primary,
+    accent,
+    screenColor,
+    screenEmissive,
+    frameColor = "#1a1a2e",
+    bezelEmissive,
+    bezelEmissiveIntensity = 0,
+    haloOpacity = 0,
+    screenEmissiveIntensity = 0.5,
+  } = colors;
 
-  const screenMaterialRef = useRef<THREE.MeshStandardMaterial>(
-    new THREE.MeshStandardMaterial({
-      color: screenColor,
-      emissive: screenEmissive,
-      emissiveIntensity: 0.5,
-    })
-  );
-
-  useEffect(() => {
-    const mat = screenMaterialRef.current;
-    mat.color.set(screenColor);
-    mat.emissive.set(screenEmissive);
-    mat.needsUpdate = true;
-  }, [screenColor, screenEmissive]);
-
-  useEffect(() => {
-    return () => {
-      screenMaterialRef.current.dispose();
-    };
-  }, []);
-
-  const frameMaterialRef = useRef<THREE.MeshStandardMaterial>(
-    new THREE.MeshStandardMaterial({
-      color: "#1a1a2e",
-      metalness: 0.8,
-      roughness: 0.2,
-    })
-  );
+  const screenShape = useMemo(() => buildRoundedRect(2.9, 1.9, 0.08), []);
+  const overlayShape = useMemo(() => buildRoundedRect(3.0, 2.0, 0.09), []);
 
   return (
     <Float speed={2} rotationIntensity={0.1} floatIntensity={0.3}>
       <group ref={groupRef}>
         {!hideFrame && (
           <>
+            {haloOpacity > 0 && (
+              <mesh position={[0, 0, -0.15]}>
+                <planeGeometry args={[4.0, 3.0]} />
+                <meshBasicMaterial
+                  color={primary}
+                  transparent
+                  opacity={haloOpacity}
+                  blending={THREE.AdditiveBlending}
+                  depthWrite={false}
+                />
+              </mesh>
+            )}
+
+            <RoundedBox
+              args={[3.34, 2.34, 0.04]}
+              radius={0.1}
+              smoothness={4}
+              position={[0, 0, -0.05]}
+            >
+              <meshBasicMaterial color={primary} transparent opacity={0.55} />
+            </RoundedBox>
+
             <RoundedBox args={[3.2, 2.2, 0.15]} radius={0.08} smoothness={4}>
-              <primitive object={frameMaterialRef.current} attach="material" />
+              <meshStandardMaterial
+                color={frameColor}
+                emissive={bezelEmissive ?? frameColor}
+                emissiveIntensity={bezelEmissiveIntensity}
+                metalness={0.8}
+                roughness={0.25}
+              />
             </RoundedBox>
 
             <mesh position={[0, 0, 0.06]}>
-              <planeGeometry args={[2.9, 1.9]} />
-              <primitive object={screenMaterialRef.current} attach="material" />
+              <shapeGeometry args={[screenShape]} />
+              <meshStandardMaterial
+                color={screenColor}
+                emissive={screenEmissive}
+                emissiveIntensity={screenEmissiveIntensity}
+              />
             </mesh>
 
-            <mesh position={[0, 0, 0.05]}>
-              <planeGeometry args={[3.0, 2.0]} />
-              <meshBasicMaterial color={primary} transparent opacity={0.03} />
+            <mesh position={[0, 0, 0.055]}>
+              <shapeGeometry args={[overlayShape]} />
+              <meshBasicMaterial color={primary} transparent opacity={0.06} />
+            </mesh>
+
+            <mesh position={[0, 1.02, 0.075]}>
+              <planeGeometry args={[2.9, 0.04]} />
+              <meshBasicMaterial color={primary} transparent opacity={0.7} />
+            </mesh>
+            <mesh position={[0, -1.02, 0.075]}>
+              <planeGeometry args={[2.9, 0.04]} />
+              <meshBasicMaterial color={accent} transparent opacity={0.7} />
             </mesh>
           </>
         )}
@@ -187,11 +241,11 @@ function Monitor({
           <>
             <mesh position={[0, -1.3, -0.1]}>
               <boxGeometry args={[0.3, 0.5, 0.1]} />
-              <primitive object={frameMaterialRef.current} attach="material" />
+              <meshStandardMaterial color={frameColor} metalness={0.8} roughness={0.25} />
             </mesh>
             <mesh position={[0, -1.55, 0]}>
               <boxGeometry args={[1, 0.05, 0.5]} />
-              <primitive object={frameMaterialRef.current} attach="material" />
+              <meshStandardMaterial color={frameColor} metalness={0.8} roughness={0.25} />
             </mesh>
           </>
         )}
@@ -331,6 +385,22 @@ export function Terminal3D({ colors, hideFrame }: { colors: TerminalThemeConfig;
       <Canvas
         camera={{ position: [0, 0, 4], fov: 50 }}
         className="cursor-none"
+        dpr={[1, 1.5]}
+        gl={{
+          antialias: false,
+          powerPreference: "high-performance",
+          alpha: true,
+          stencil: false,
+          depth: true,
+          preserveDrawingBuffer: false,
+          failIfMajorPerformanceCaveat: false,
+        }}
+        onCreated={({ gl }) => {
+          const canvas = gl.domElement;
+          canvas.addEventListener("webglcontextlost", (e) => {
+            e.preventDefault();
+          });
+        }}
       >
         <ambientLight intensity={0.3} />
         <pointLight position={[2, 2, 4]} intensity={0.8} color={primary} />

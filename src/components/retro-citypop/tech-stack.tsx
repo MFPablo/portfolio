@@ -141,7 +141,7 @@ export function TechStack() {
           {/* Far skyline — extracted from reference image */}
           <div className="relative w-full h-[80px] sm:h-[120px] overflow-hidden mb-0">
             <Image
-              src="/citypop/skyline.png"
+              src="portfolio/citypop/skyline"
               alt=""
               fill
               className="object-cover object-bottom"

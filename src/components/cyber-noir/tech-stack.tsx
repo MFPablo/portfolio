@@ -61,6 +61,20 @@ export function TechStack() {
 
     const currentCategoryColors = categoryColors;
 
+    let cssWidth = container.clientWidth;
+    let cssHeight = container.clientHeight;
+    const resizeCanvas = () => {
+      const dpr = window.devicePixelRatio || 1;
+      cssWidth = container.clientWidth;
+      cssHeight = container.clientHeight;
+      canvas.width = Math.max(1, Math.floor(cssWidth * dpr));
+      canvas.height = Math.max(1, Math.floor(cssHeight * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resizeCanvas();
+    const resizeObserver = new ResizeObserver(resizeCanvas);
+    resizeObserver.observe(container);
+
     const handleMouseMove = (e: MouseEvent) => {
       const rect = container.getBoundingClientRect();
       mouseRef.current = {
@@ -69,13 +83,13 @@ export function TechStack() {
       };
 
       // Check hover
-      const width = canvas.width;
-      const height = canvas.height;
+      const width = cssWidth;
+      const height = cssHeight;
       let found: string | null = null;
       for (const node of TECH_NODES) {
         const pos = getNodePosition(node, width, height, timeRef.current, mouseRef.current.x, mouseRef.current.y);
-        const dx = (e.clientX - rect.left) * (width / rect.width) - pos.x;
-        const dy = (e.clientY - rect.top) * (height / rect.height) - pos.y;
+        const dx = (e.clientX - rect.left) - pos.x;
+        const dy = (e.clientY - rect.top) - pos.y;
         if (Math.sqrt(dx * dx + dy * dy) < 30) {
           found = node.name;
           break;
@@ -98,13 +112,13 @@ export function TechStack() {
         y: (touch.clientY - rect.top) / rect.height,
       };
 
-      const width = canvas.width;
-      const height = canvas.height;
+      const width = cssWidth;
+      const height = cssHeight;
       let found: string | null = null;
       for (const node of TECH_NODES) {
         const pos = getNodePosition(node, width, height, timeRef.current, mouseRef.current.x, mouseRef.current.y);
-        const dx = (touch.clientX - rect.left) * (width / rect.width) - pos.x;
-        const dy = (touch.clientY - rect.top) * (height / rect.height) - pos.y;
+        const dx = (touch.clientX - rect.left) - pos.x;
+        const dy = (touch.clientY - rect.top) - pos.y;
         if (Math.sqrt(dx * dx + dy * dy) < 40) {
           found = node.name;
           break;
@@ -126,13 +140,8 @@ export function TechStack() {
 
     const draw = () => {
       timeRef.current += 0.016;
-      const dpr = window.devicePixelRatio || 1;
-      const rect = container.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.scale(dpr, dpr);
-      const width = rect.width;
-      const height = rect.height;
+      const width = cssWidth;
+      const height = cssHeight;
 
       ctx.clearRect(0, 0, width, height);
 
@@ -246,6 +255,7 @@ export function TechStack() {
 
     return () => {
       cancelAnimationFrame(animFrameRef.current);
+      resizeObserver.disconnect();
       container.removeEventListener("mousemove", handleMouseMove);
       container.removeEventListener("mouseleave", handleMouseLeave);
       container.removeEventListener("touchmove", handleTouchMove);

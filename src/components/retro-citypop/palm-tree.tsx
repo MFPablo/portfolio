@@ -28,7 +28,7 @@ export function PalmTree({ height = 400, flip = false, className = "", style }: 
       }}
     >
       <Image
-        src="/citypop/palms.png"
+        src="portfolio/citypop/palms"
         alt=""
         width={w}
         height={height}

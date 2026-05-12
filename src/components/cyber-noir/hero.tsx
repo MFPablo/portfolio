@@ -71,7 +71,7 @@ export function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black shimmer-text leading-tight tracking-tighter">
+          <h1 className="font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-6xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-black shimmer-text leading-[1.05] tracking-tighter">
             {t("name")}
           </h1>
           <div className="mt-4 sm:mt-6 text-lg sm:text-xl md:text-2xl">
@@ -89,8 +89,13 @@ export function Hero() {
           <Terminal3D colors={{
             primary: "#00e5ff",
             accent: "#a855f7",
-            screenColor: "#0a0a1a",
-            screenEmissive: "#001a22",
+            screenColor: "#06101f",
+            screenEmissive: "#003845",
+            screenEmissiveIntensity: 0.9,
+            frameColor: "#101428",
+            bezelEmissive: "#00181f",
+            bezelEmissiveIntensity: 0.6,
+            haloOpacity: 0.18,
           }} />
         </motion.div>
       </div>

@@ -4,7 +4,8 @@ import { createContext, useContext, useEffect, useRef, useState, useCallback, ty
 
 export type Theme = "cyber-noir" | "glitch-terminal" | "brutalist-tech" | "retro-citypop";
 
-const THEME_ORDER: Theme[] = ["cyber-noir", "glitch-terminal", "brutalist-tech", "retro-citypop"];
+// retro-citypop temporarily disabled (pending polish before prod).
+const THEME_ORDER: Theme[] = ["cyber-noir", "glitch-terminal", "brutalist-tech"];
 
 interface ThemeContextValue {
   theme: Theme;
@@ -26,6 +27,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const stored = localStorage.getItem("portfolio-theme") as Theme | null;
     if (stored && THEME_ORDER.includes(stored)) {
       setThemeState(stored);
+    } else if (stored === "retro-citypop") {
+      // Theme disabled — reset cached value so users do not land on it.
+      localStorage.setItem("portfolio-theme", "cyber-noir");
     }
     setMounted(true);
   }, []);

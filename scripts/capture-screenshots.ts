@@ -5,8 +5,8 @@ const sites = [
   { name: 'tedi', url: 'https://tedi.com.ar/home' },
   { name: 'movethechain', url: 'https://movethechain.com' },
   { name: 'fahse3', url: 'https://www.fahse3.com.ar' },
-  { name: 'mindora', url: 'https://mindora.com.ar' },
-  { name: 'magallanes', url: 'https://magallanesgd.vercel.app' },
+  { name: 'mindora', url: 'https://www.mindora.com.ar' },
+  { name: 'magallanes', url: 'https://www.magallanesestudio.com.ar' },
 ];
 
 async function capture() {

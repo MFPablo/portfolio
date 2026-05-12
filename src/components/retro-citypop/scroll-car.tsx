@@ -42,7 +42,7 @@ export function ScrollCar() {
     >
       <div className="rc-car-bounce">
         <Image
-          src="/citypop/car.png"
+          src="portfolio/citypop/car"
           alt=""
           width={180}
           height={47}
